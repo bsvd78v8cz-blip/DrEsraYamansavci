@@ -122,6 +122,32 @@ header.scrolled .burger{color:var(--ink)}
 /* INTERESTS */
 .interests{background:var(--sand)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{cursor:pointer}
+.card:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.card .more{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.84rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.card .more i{width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);transition:transform .3s}
+.card:hover .more i{transform:rotate(45deg) translate(3px,-3px)}
+html.lock{overflow:hidden}
+dialog#dlg{border:0;padding:0;border-radius:26px;width:min(860px,94vw);max-height:90vh;overflow:hidden;background:var(--paper);color:var(--text);box-shadow:0 40px 100px -20px rgba(36,22,49,.6);margin:auto}
+dialog#dlg::backdrop{background:rgba(36,22,49,.62);backdrop-filter:blur(4px)}
+dialog#dlg[open]{animation:dlgin .35s ease both;display:flex;flex-direction:column}
+@keyframes dlgin{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.dlg-x{position:absolute;top:14px;right:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.6rem;line-height:1;color:var(--ink);cursor:pointer;transition:.25s}
+.dlg-x:hover{background:var(--ink);color:#fff}
+.dlg-in{overflow-y:auto;padding:44px 44px 36px;max-height:90vh}
+.dlg-in h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:14px;padding-right:44px}
+.dlg-in .lead{font-size:1.08rem;color:var(--ink2);margin-bottom:8px}
+.dlg-in section{margin-top:26px;padding:22px 0 0;border-top:1px solid var(--line)}
+.dlg-in section h3{font-size:1.25rem;margin-bottom:10px}
+.dlg-in section p{color:var(--muted);margin-bottom:12px;font-size:1rem}
+.dlg-in section p b{color:var(--ink)}
+.dlg-in details{border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 18px;margin-bottom:10px}
+.dlg-in summary{cursor:pointer;font-weight:600;padding:12px 0;color:var(--ink)}
+.dlg-in details p{margin:0 0 14px}
+.dlg-foot{margin-top:32px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.dlg-foot p{font-size:.82rem;color:var(--muted);flex:1;min-width:220px;margin:0}
+@media(max-width:760px){.dlg-in{padding:34px 22px 28px}dialog#dlg{border-radius:20px;width:96vw}}
+@media(prefers-reduced-motion:reduce){dialog#dlg[open]{animation:none}}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 30px;transition:.3s}
 .card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -26px rgba(36,22,49,.4);border-color:var(--rose2)}
 .card .ic{width:80px;height:80px;border-radius:20px;background:linear-gradient(145deg,#fff,var(--blush));border:1px solid var(--line);display:grid;place-items:center;margin-bottom:20px;color:var(--rose);transition:.35s}
@@ -361,6 +387,7 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
     <div class="inst reveal">Kurum: Sağlık Bilimleri Üniversitesi, İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi, Göğüs Cerrahisi Kliniği.<br><span style="opacity:.7;font-size:.86rem">Bu sayfa genel bilgilendirme amaçlıdır; tıbbi tavsiye yerine geçmez. Randevu ve klinik bilgi için ilgili kurumla iletişime geçiniz.</span></div>
   </div>
 </section>
+<dialog id="dlg" aria-labelledby="dlg-t"><button class="dlg-x" type="button" data-close aria-label="Kapat">&times;</button><div class="dlg-in" id="dlg-body"></div></dialog>
 <footer><div class="wrap">© 2026 Op. Dr. Esra Yamansavcı Şirzai<br><span style="opacity:.6;font-size:.8rem">3B göğüs duvarı modeli: BodyParts3D, © DBCLS, CC BY-SA 2.1 JP</span></div></footer>
 
 <script>
@@ -378,7 +405,49 @@ const INTERESTS=[
 ['pleura','Plevra hastalıkları','Şilotoraks ve diğer plevral hastalıkların cerrahi yönetimi.'],
 ['trachea','Trakea ve bronkoskopik tedavi','Trakea rezeksiyonu ve bronkoskopik tedavi yöntemleri.'],
 ['edu','Eğitim ve araştırma','Göğüs cerrahisi eğitimi, akciğer enfeksiyonlarının cerrahisi ve toraks travması.']];
-document.getElementById('cards').innerHTML=INTERESTS.map(i=>'<article class="card reveal"><div class="ic">'+ICONS[i[0]]+'</div><h3>'+i[1]+'</h3><p>'+i[2]+'</p></article>').join('');
+const DET={
+chest:{id:'gogus-duvari',t:'Göğüs duvarı deformiteleri ve pektus',lead:'Göğüs duvarı deformiteleri, göğüs kemiğinin ve kaburga kıkırdaklarının büyümesindeki farklılıklar sonucu ortaya çıkar. En sık görülenleri göğüs kemiğinin içe çöktüğü pektus ekskavatum ve öne çıktığı pektus karinatumdur.',
+S:[
+['Pektus ekskavatum (çukur göğüs)',['Göğüs kemiğinin ve ona bağlı kıkırdakların içe doğru çökmesidir; göğüs duvarının en sık görülen deformitesidir. Erkeklerde daha sık görülür ve ailede başka bir bireyde de bulunabilir.','Çoğu zaman çocuklukta fark edilir; ergenlikteki hızlı büyüme döneminde çukurluk belirginleşebilir. Hafif olgularda uzun süre değişmeden kalabilir, ancak belirgin olgularda kendiliğinden düzelmesi beklenmez.']],
+['Pektus karinatum (güvercin göğsü)',['Göğüs kemiğinin öne doğru çıkıntı yapmasıdır. Genellikle ergenlik döneminde belirginleşir. Bazı hastalarda göğüs ön duvarında ağrı ya da hassasiyet olabilir.','Yapı esnek olduğunda dıştan basınç uygulayan ortezle (breys) tedaviye iyi yanıt verebilen bir gruptur; esnek olmayan ve belirgin olgularda cerrahi gündeme gelir.']],
+['Hangi belirtiler olur?',['Görünüm nedeniyle özgüven kaybı, kıyafet ve spor ortamlarından kaçınma gibi psikososyal etkiler en sık yakınmadır.','Bazı hastalarda egzersizde çabuk yorulma, nefes darlığı hissi, çarpıntı ve göğüs ağrısı eşlik eder. Her hastada fizyolojik bir etkilenme olmaz; bu nedenle değerlendirme kişiye göre yapılır.']],
+['Nasıl değerlendirilir?',['Muayene ve hikâyeye ek olarak çoğu hastada toraks BT veya MR çekilir. Çukurluğun derinliğini gösteren Haller indeksi hesaplanır; yaygın kullanılan eşik değer 3,25 civarıdır, ancak karar yalnızca bu rakama bağlı değildir.','Solunum fonksiyon testi ve kalp değerlendirmesi (EKG, ekokardiyografi) yapılır; gerektiğinde egzersiz testi eklenebilir. Amaç yalnızca görüntüyü değil, kalp ve akciğer üzerindeki etkiyi anlamaktır. Skolyoz ve bağ dokusu hastalıkları (ör. Marfan sendromu) ile birliktelik de gözden geçirilir.']],
+['Tedavi seçenekleri',['<b>İzlem ve egzersiz.</b> Hafif, belirtisiz olgularda düzenli izlem yapılır. Postür ve solunum egzersizleri destekleyicidir ama tek başına çukuru kapatmaz.','<b>Vakum zil (vacuum bell).</b> Göğüs önüne yerleştirilen bir emme aracıdır; ameliyat gerektirmez. Esnek, hafif ve orta düzeydeki olgularda, özellikle genç hastalarda denenir. Düzenli ve uzun süreli kullanım gerekir; her hastada yeterli olmaz.','<b>Dış kompresif ortez (breys).</b> Pektus karinatumda ilk basamak olabilir. Etkisi, esneklik ve ortezin düzenli kullanımına bağlıdır.','<b>Nuss (minimal invaziv) onarım.</b> Göğüs yan duvarında küçük kesilerle, kamera (torakoskopi) eşliğinde bir ya da birkaç bar göğüs kemiğinin arkasına yerleştirilir ve kemik yukarı kaldırılır. Bar, genellikle birkaç yıl sonra ikinci bir küçük işlemle çıkarılır. Abramson gibi modifiye minimal invaziv teknikler de kullanılır.','<b>Ravitch (açık/modifiye) onarım.</b> Deforme kıkırdakların çıkarıldığı ve göğüs kemiğinin yeniden şekillendirildiği yöntemdir. Daha çok ağır ya da asimetrik olgularda, nükslerde ve bazı yetişkin hastalarda seçilir.','Hangi yöntemin seçileceği; yaşa, deformitenin tipine ve esnekliğine, belirtilere ve hastanın tercihine göre hekimle birlikte belirlenir.']],
+['Ameliyat sonrası süreç',['Ağrı yönetimi, ameliyat sonrası dönemin en önemli parçasıdır; modern ağrı yöntemleri (ör. epidural ya da bölgesel bloklar) hastaya göre planlanır. Hastanede kalış süresi kişiye göre değişir.','Günlük yaşama dönüş kademelidir. İlk haftalarda kaldırma ve zorlayıcı hareketler, daha sonra kontakt sporlar belirli bir süre sınırlanır. Barın kaydığını düşündüren yakınmalar, ateş veya artan ağrı durumunda hekime başvurulmalıdır.','Ağrı, enfeksiyon, bar kayması, plevra boşluğunda hava ya da sıvı birikmesi, nüks gibi riskler vardır. Çok nadir de olsa ciddi komplikasyonlar bildirilmiştir; bu nedenle ameliyat deneyimli ekiplerce ve ayrıntılı planlamayla yapılır.']],
+['Ne zaman başvurmalı?',['Çukurluk veya çıkıntı zamanla artıyorsa, egzersizde yorgunluk, nefes darlığı, çarpıntı veya göğüs ağrısı varsa ve görünüm günlük yaşamı ya da psikolojik durumu etkiliyorsa bir göğüs cerrahisi uzmanına danışılmalıdır. Erken değerlendirme, ameliyatsız seçeneklerin kullanılabileceği dönemi kaçırmamayı sağlar.']]],
+F:[['Pektus kendiliğinden düzelir mi?','Belirgin olgularda kendiliğinden düzelmesi beklenmez; ergenlikte artabilir. Hafif olgular uzun süre sabit kalabilir. Bu yüzden düzenli izlem önemlidir.'],['Ameliyat için en uygun yaş nedir?','Çoğu merkezde ergenlik dönemi tercih edilir; çocukluk çağında genellikle izlem ya da ameliyatsız yöntemler değerlendirilir. Yetişkinlerde de ameliyat yapılabilir, ancak göğüs duvarı daha sert olduğundan plan farklı olabilir.'],['Ameliyatsız tedavi işe yarar mı?','Seçilmiş hastalarda, özellikle esnek ve hafif olgularda vakum zil ya da ortez yarar sağlayabilir. Sonuç kişiye ve kullanımın düzenli olmasına bağlıdır; bu nedenle önce muayene gerekir.'],['Bar ne zaman çıkarılır?','Genellikle birkaç yıl sonra, kemik yapısı yeni şeklini korumaya başladığında planlanır. Zamanlama kişiye göre değişir.'],['Ameliyat sonrası spor yapabilir miyim?','Evet, ancak kademeli olarak. Kontakt sporlara dönüş zamanını hekim belirler.']]},
+mi:{id:'minimal-invaziv',t:'Minimal invaziv torasik cerrahi',lead:'Minimal invaziv cerrahide göğüs boşluğuna, geniş bir kesi yerine küçük kesilerden kamera ve özel aletlerle girilir. Amaç, aynı hastalığı daha az doku hasarıyla tedavi etmektir.',
+S:[['VATS nedir?',['Video yardımlı torakoskopik cerrahi (VATS), göğüs duvarında açılan küçük kesilerden yerleştirilen bir kamera ve aletlerle yapılır. Cerrah görüntüyü ekrandan izler. Tek kesiden yapılan uniportal VATS de aynı yaklaşımın bir çeşididir.']],['Hangi hastalıklarda kullanılır?',['Akciğer rezeksiyonları (lobektomi, segmentektomi, wedge), plevral hastalıklar, mediastinal kitleler, bazı enfeksiyöz hastalıkların cerrahisi ve pektus onarımında kamera yardımı bu yöntemle yapılabilir.']],['Avantajları ve sınırlılıkları',['Genellikle daha küçük kesi, daha az ağrı ve daha kısa hastanede kalış hedeflenir. Ancak her hasta ya da her hastalık için uygun değildir; tümörün yeri ve büyüklüğü, daha önce geçirilmiş ameliyatlar ve hastanın genel durumu belirleyicidir.','Ameliyat sırasında güvenlik için gerektiğinde açık cerrahiye geçilebilir. Bu bir başarısızlık değil, hasta güvenliği için alınmış bir karardır.']]],
+F:[['Küçük kesi daha az etkili demek midir?','Hayır. Doğru seçilmiş hastalarda onkolojik ilkeler korunur; amaç aynı sonucu daha az travmayla elde etmektir.'],['Ameliyat sonrası ne kadar hastanede kalınır?','Hastalığa ve ameliyatın türüne göre değişir; ameliyat öncesi görüşmede kişiye özel bilgi verilir.']]},
+lung:{id:'akciger-kanseri',t:'Akciğer kanseri',lead:'Akciğer kanseri, erken evrede çoğu zaman belirti vermeyebilir. Cerrahi, uygun evrede ve uygun hastada tedavi şansı en yüksek seçeneklerden biridir; karar, çok disiplinli bir ekiple birlikte verilir.',
+S:[['Belirtiler ve risk faktörleri',['Geçmeyen öksürük, kanlı balgam, nefes darlığı, göğüs ağrısı ve açıklanamayan kilo kaybı uyarıcıdır. En önemli risk faktörü sigaradır; mesleki maruziyetler, ailesel yatkınlık ve kronik akciğer hastalıkları da rol oynar.']],['Tanı ve evreleme',['Akciğer BT, PET-BT ve biyopsi tanıda temel yöntemlerdir. Lenf nodu tutulumu EBUS ya da mediastinoskopi ile değerlendirilir. Evreleme, TNM sınıflamasına göre yapılır ve tedavi bu evreye göre planlanır. Solunum fonksiyon testleri hastanın ameliyatı kaldırıp kaldıramayacağını gösterir.']],['Cerrahi tedavi',['Erken evrede tümörün yerine ve büyüklüğüne göre lobektomi, segmentektomi ya da wedge rezeksiyon yapılabilir. Lenf nodu diseksiyonu evrelemenin ve tedavinin parçasıdır. Mümkün olduğunda minimal invaziv (VATS) yaklaşım tercih edilir.']],['Cerrahi dışı ve birleşik tedaviler',['Lokal ileri evrelerde ameliyat öncesi kemoterapi, immünoterapi ya da birlikte kullanım (neoadjuvan tedavi) planlanabilir; ameliyat sonrası tedavi de gerekebilir. Bu kararlar tümör kurulunda onkoloji, radyoloji, patoloji ve radyasyon onkolojisi ile birlikte alınır.']],['Takip',['Ameliyat sonrası düzenli kontrol ve görüntüleme gerekir. Sigarayı bırakmak, hem ameliyat sonrası iyileşmeyi hem de uzun dönem sonuçları olumlu etkiler.']]],
+F:[['Her akciğer tümörü ameliyat edilir mi?','Hayır. Evre, tümörün yeri ve hastanın genel durumuna göre cerrahi, kemoterapi, immünoterapi veya radyoterapi tek başına ya da birlikte seçilir.'],['Akciğerin bir kısmı alınınca nefes alma nasıl etkilenir?','Alınan doku miktarı ve hastanın akciğer rezervine bağlıdır. Ameliyattan önce bu risk testlerle değerlendirilir.']]},
+pleura:{id:'plevra',t:'Plevra hastalıkları',lead:'Plevra, akciğeri saran ince zardır. Bu zarın iki yaprağı arasında hava, sıvı ya da irin birikmesi nefes darlığı ve ağrıya yol açabilir.',
+S:[['Başlıca durumlar',['<b>Pnömotoraks:</b> plevra boşluğunda hava birikmesi, akciğerin sönmesi. <b>Plevral efüzyon:</b> sıvı birikmesi. <b>Ampiyem:</b> plevra boşluğunda irin. <b>Şilotoraks:</b> lenf sıvısının (şil) plevra boşluğunda birikmesi; travma, cerrahi ya da lenfatik hastalıklarla ilişkili olabilir.']],['Tanı',['Akciğer grafisi, toraks BT ve ultrason temel yöntemlerdir. Sıvı örneği alınarak türü belirlenir.']],['Tedavi',['Hastalığa göre izlem, göğüs tüpü (drenaj), ilaçla yapıştırma (plörodez) ya da VATS ile cerrahi tedavi uygulanır. Şilotoraksta beslenme düzenlemesi ve girişimsel yöntemlerin yanı sıra cerrahi de gerekebilir; seçim tabloya ve yanıta göre yapılır.']],['Acil durum',['Ani başlayan göğüs ağrısı ve nefes darlığı, özellikle pnömotoraksta acil değerlendirme gerektirir.']]],
+F:[['Pnömotoraks tekrarlar mı?','Bazı hastalarda tekrarlayabilir. Tekrarlayan ya da uzayan olgularda cerrahi düşünülür.']]},
+trachea:{id:'trakea',t:'Trakea ve bronkoskopik tedavi',lead:'Trakea (soluk borusu) ve büyük hava yollarının darlığı ya da tümörleri nefes darlığı, hırıltı ve öksürüğe yol açabilir; bu belirtiler zaman zaman astımla karıştırılır.',
+S:[['Nedenler',['Uzun süreli entübasyon veya trakeostomi sonrası darlıklar, travma, iltihabi hastalıklar ve trakea tümörleri başlıca nedenlerdir.']],['Tanı',['Esnek ya da sert bronkoskopi ile darlık doğrudan görülür; BT ile darlığın uzunluğu ve çevre dokular değerlendirilir. Solunum fonksiyon testlerinde tipik bir eğri görülebilir.']],['Tedavi',['Bronkoskopik yöntemlerle (genişletme, lazer, stent) hava yolu açılabilir. Uygun hastalarda darlıklı segment cerrahi olarak çıkarılır ve sağlam uçlar birleştirilir (trakea rezeksiyonu). Yöntem, darlığın uzunluğuna ve hastanın durumuna göre belirlenir.']]],
+F:[['Soluk borusu darlığı kendiliğinden geçer mi?','Hayır, genellikle tedavi gerektirir. Ne kadar erken değerlendirilirse seçenekler o kadar çoktur.']]},
+edu:{id:'egitim',t:'Eğitim ve araştırma',lead:'Göğüs cerrahisinde eğitim ve klinik araştırma, hasta bakımının ayrılmaz bir parçasıdır.',
+S:[['Araştırma ve yayınlar',['Pektus ekskavatum ve karinatumda vakum ve ortez tedavileri, akciğer kanserinde evreleme ve neoadjuvan tedavi sonrası cerrahi, şilotoraks ve plevra hastalıkları üzerine çalışmalar yürütür. Uluslararası çok merkezli PROTHOR çalışmasında araştırmacı olarak yer almıştır.']],['Eğitim',['Tıpta uzmanlık tezi danışmanlığı yapar, ulusal ve uluslararası toplantılarda canlı cerrahi ve davetli konuşmalar yapar. Pektus alanında kitap editörlüğü bulunur.']]],F:[]}
+};
+
+document.getElementById('cards').innerHTML=INTERESTS.map(i=>'<article class="card reveal" role="button" tabindex="0" data-k="'+i[0]+'" aria-label="'+i[1]+' – ayrıntılı bilgi"><div class="ic">'+ICONS[i[0]]+'</div><h3>'+i[1]+'</h3><p>'+i[2]+'</p><span class="more">Ayrıntılı bilgi <i></i></span></article>').join('');
+(()=>{const dlg=document.getElementById('dlg'),body=document.getElementById('dlg-body');let last=null;
+ const esc=s=>s;
+ function render(k){const d=DET[k];let h='<span class="eyebrow">Ayrıntılı bilgi</span><h2 id="dlg-t">'+d.t+'</h2><p class="lead">'+d.lead+'</p>';
+  h+=d.S.map(s=>'<section><h3>'+s[0]+'</h3>'+s[1].map(p=>'<p>'+p+'</p>').join('')+'</section>').join('');
+  if(d.F.length)h+='<section><h3>Sık sorulan sorular</h3>'+d.F.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('')+'</section>';
+  h+='<div class="dlg-foot"><a class="btn btn-primary" href="#iletisim" data-close>İletişim</a><p>Bu bilgiler genel bilgilendirme amaçlıdır; tanı ve tedavi için hekim muayenesi gereklidir.</p></div>';
+  body.innerHTML=h;dlg.scrollTop=0;body.parentElement.scrollTop=0}
+ function open(k,el){if(!DET[k])return;last=el||null;render(k);if(!dlg.open)dlg.showModal();document.documentElement.classList.add('lock');history.replaceState(null,'','#'+DET[k].id)}
+ function close(){if(dlg.open)dlg.close()}
+ dlg.addEventListener('close',()=>{document.documentElement.classList.remove('lock');if(location.hash&&Object.values(DET).some(d=>'#'+d.id===location.hash))history.replaceState(null,'',location.pathname+location.search);if(last)last.focus()});
+ dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))close()});
+ document.getElementById('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.k,c)});
+ document.getElementById('cards').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();open(e.target.dataset.k,e.target)}});
+ function fromHash(){const k=Object.keys(DET).find(x=>'#'+DET[x].id===location.hash);if(k)open(k,null)}
+ fromHash();addEventListener('hashchange',fromHash)})();
 
 
 /* 3D CHEST WALL (BodyParts3D) */
