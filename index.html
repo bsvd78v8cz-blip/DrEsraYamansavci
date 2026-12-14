@@ -226,6 +226,9 @@ dialog#dlg[open]{animation:dlgin .35s ease both;display:flex;flex-direction:colu
 .link-card span{font-size:.86rem;color:rgba(255,255,255,.65)}
 .inst{margin-top:34px;padding:22px 26px;border-radius:18px;background:rgba(255,255,255,.07);font-size:.95rem;color:rgba(255,255,255,.85)}
 footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.82rem}
+footer .credit{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:.8rem}
+footer .credit a{color:rgba(255,255,255,.85);text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+footer .credit a:hover{color:var(--rose2)}
 
 
 /* LANGUAGE PICKER */
@@ -471,7 +474,8 @@ html[dir=rtl] .card .more i{transform:rotate(-135deg)}
   </div>
 </section>
 <dialog id="dlg" aria-labelledby="dlg-t"><button class="dlg-x" type="button" data-close aria-label="Kapat">&times;</button><div class="dlg-in" id="dlg-body"></div></dialog>
-<footer><div data-i="s116" class="wrap">© 2026 Op. Dr. Esra Yamansavcı Şirzai<br><span style="opacity:.6;font-size:.8rem">3B göğüs duvarı modeli: BodyParts3D, © DBCLS, CC BY-SA 2.1 JP</span></div></footer>
+<footer><div data-i="s116" class="wrap">© 2026 Op. Dr. Esra Yamansavcı Şirzai<br><span style="opacity:.6;font-size:.8rem">3B göğüs duvarı modeli: BodyParts3D, © DBCLS, CC BY-SA 2.1 JP</span></div>
+<div class="wrap credit" data-i="s117">Tasarım ve yazılım: <a href="https://dsmedikalyazilim.com" target="_blank" rel="noopener">DS Medikal Yazılım</a> · 2026</div></footer>
 
 <script>
 const I18N={cur:'tr',tr:{s:{},a:{}},L:{}};window.I18N=I18N;
