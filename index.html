@@ -462,7 +462,7 @@ html[dir=rtl] .card .more i{transform:rotate(-135deg)}
           <div><label data-i="s101" for="m-mail">E-posta</label><input id="m-mail" name="email" type="email" autocomplete="email" required maxlength="160"></div>
         </div>
         <div><label data-i="s102" for="m-konu">Konu</label>
-          <select id="m-konu" name="topic"><option data-i="s103" value="Akademik iş birliği">Akademik iş birliği</option><option data-i="s104" value="Bilimsel yazışma">Bilimsel yazışma</option><option data-i="s105" value="Eğitim ve kurs">Eğitim ve kurs</option><option data-i="s106" value="Diğer">Diğer</option></select></div>
+          <input id="m-konu" name="topic" type="text" maxlength="150" autocomplete="off"></div>
         <div><label data-i="s107" for="m-msg">Mesajınız</label><textarea id="m-msg" name="message" required maxlength="4000"></textarea></div>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button data-i="s108" type="submit">Mesajı gönder</button>
@@ -485,7 +485,7 @@ html[dir=rtl] .card .more i{transform:rotate(-135deg)}
 <script>
 const I18N={cur:'tr',tr:{s:{},a:{}},L:{}};window.I18N=I18N;
 const LANGS=[['tr','Türkçe','TR'],['en','English','EN'],['de','Deutsch','DE'],['ru','Русский','RU'],['ar','العربية','AR']];
-const UI={more_info:'Ayrıntılı bilgi',card_lbl:'ayrıntılı bilgi',faq:'Sık sorulan sorular',contact:'İletişim',disc:'Bu bilgiler genel bilgilendirme amaçlıdır; tanı ve tedavi için hekim muayenesi gereklidir.',close:'Kapat',pubs:'yayın',none:'Sonuç bulunamadı.',view:'YAYINI GÖRÜNTÜLE →',acc_close:'Kapat',career_show:'Kariyeri göster',pubs_show:'Yayınları göster',sending:'Gönderiliyor…',ok:'Mesajınız iletildi. Teşekkür ederiz, en kısa sürede dönüş yapılacaktır.',bad:'Lütfen adınızı, geçerli bir e-posta adresini ve mesajınızı yazın.',fail_a:'Mesaj gönderilemedi. Lütfen ',fail_b:' adresine yazın.',t_Makale:'Makale','t_Kitap bölümü':'Kitap bölümü',t_Bildiri:'Bildiri',
+const UI={more_info:'Ayrıntılı bilgi',card_lbl:'ayrıntılı bilgi',faq:'Sık sorulan sorular',contact:'İletişim',disc:'Bu bilgiler genel bilgilendirme amaçlıdır; tanı ve tedavi için hekim muayenesi gereklidir.',close:'Kapat',pubs:'yayın',none:'Sonuç bulunamadı.',view:'YAYINI GÖRÜNTÜLE →',acc_close:'Kapat',career_show:'Kariyeri göster',pubs_show:'Yayınları göster',sending:'Gönderiliyor…',ok:'Mesajınız iletildi. En kısa sürede sizlere bilgi verilecektir.',bad:'Lütfen adınızı, geçerli bir e-posta adresini ve mesajınızı yazın.',fail_a:'Mesaj gönderilemedi. Lütfen ',fail_b:' adresine yazın.',t_Makale:'Makale','t_Kitap bölümü':'Kitap bölümü',t_Bildiri:'Bildiri',
  title:'Op. Dr. Esra Yamansavcı Şirzai | Göğüs Cerrahisi Uzmanı',desc:'Op. Dr. Esra Yamansavcı Şirzai – göğüs cerrahisi uzmanı. Göğüs duvarı deformiteleri ve tümörleri, minimal invaziv torasik cerrahi, akciğer kanseri. Akademik yayınlar ve özgeçmiş.',ogdesc:'Göğüs duvarı deformiteleri, minimal invaziv torasik cerrahi ve akciğer kanseri. Akademik yayınlar ve özgeçmiş.'};
 function Lg(){return I18N.L[I18N.cur]||null}
 function TX(k){const l=Lg();return (l&&l.u&&l.u[k])||UI[k]}
@@ -682,7 +682,7 @@ var d=new FormData(f);if(d.get('_honey'))return;
 var n=(d.get('name')||'').trim(),m=(d.get('email')||'').trim(),t=(d.get('message')||'').trim();
 if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||t.length<5){st.className='st err';st.textContent=TX('bad');return}
 btn.disabled=true;st.textContent=TX('sending');
-var o={name:n,email:m,topic:d.get('topic'),message:t,_subject:'Web sitesinden yeni mesaj: '+d.get('topic'),_template:'table',_captcha:'false'};
+var o={name:n,email:m,topic:d.get('topic'),message:t,_subject:'Web sitesinden yeni mesaj'+((d.get('topic')||'').trim()?': '+(d.get('topic')).trim():''),_template:'table',_captcha:'false'};
 fetch('https://formsubmit.co/ajax/yamansavci@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)})
 .then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();st.className='st ok';st.textContent=TX('ok')}else throw 0})
 .catch(function(){st.className='st err';st.innerHTML=TX('fail_a')+'<a href="mailto:info@esrayamansavci.com" style="color:#fff;text-decoration:underline">info@esrayamansavci.com</a>'+TX('fail_b')})
