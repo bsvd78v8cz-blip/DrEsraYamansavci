@@ -200,6 +200,26 @@ dialog#dlg[open]{animation:dlgin .35s ease both;display:flex;flex-direction:colu
 .contact h2{color:#fff}
 .contact .sec-head p{color:rgba(255,255,255,.7)}
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+/* CONTACT FORM */
+.msg{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;margin:6px 0 10px;align-items:start}
+.msg-intro h3{color:#fff;font-family:var(--serif);font-weight:500;font-size:1.5rem;margin-bottom:10px}
+.msg-intro p{color:rgba(255,255,255,.72);font-size:.95rem;margin-bottom:10px}
+.msg-intro small{display:block;color:rgba(255,255,255,.55);font-size:.8rem;line-height:1.5;margin-top:14px}
+.msg form{display:grid;gap:14px;padding:26px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(255,255,255,.05)}
+.msg .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg label{display:block;font-size:.8rem;letter-spacing:.04em;color:rgba(255,255,255,.7);margin-bottom:6px}
+.msg input,.msg textarea,.msg select{width:100%;font:inherit;font-size:1rem;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;min-height:48px;transition:border-color .2s,background .2s}
+.msg select option{color:#241631}
+.msg textarea{min-height:150px;resize:vertical}
+.msg input:focus,.msg textarea:focus,.msg select:focus{outline:2px solid var(--rose2);outline-offset:1px;background:rgba(255,255,255,.12)}
+.msg .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.msg button{justify-self:start;font:inherit;font-weight:600;border:0;cursor:pointer;background:var(--rose);color:#fff;padding:14px 28px;border-radius:999px;min-height:48px;transition:transform .25s,background .25s}
+.msg button:hover{background:var(--rose2);transform:translateY(-2px)}
+.msg button:disabled{opacity:.6;cursor:wait;transform:none}
+.msg .st{font-size:.92rem;min-height:1.4em;margin:0}
+.msg .st.ok{color:#9be3b5}.msg .st.err{color:#ffb4b4}
+@media(max-width:760px){.msg{grid-template-columns:1fr;gap:20px}.msg .row2{grid-template-columns:1fr}.msg form{padding:20px}}
+
 .link-card{display:block;padding:26px;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-decoration:none;color:#fff;background:rgba(255,255,255,.05);transition:.3s}
 .link-card:hover{background:rgba(255,255,255,.12);transform:translateY(-4px)}
 .link-card b{display:block;font-family:var(--serif);font-size:1.2rem;font-weight:500;margin-bottom:4px}
@@ -378,6 +398,26 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
   <div class="wrap">
     <div class="sec-head reveal"><span class="eyebrow" style="color:var(--rose2)">İletişim</span><h2>Ulaşım bilgileri</h2><p>Akademik iş birliği, bilimsel yazışma ve diğer konular için aşağıdaki kanallardan ulaşabilirsiniz.</p></div>
     <div class="links reveal" style="margin-bottom:18px;grid-template-columns:repeat(3,1fr)"><a class="link-card" href="mailto:yamansavci@gmail.com"><b>E-posta</b><span>yamansavci@gmail.com</span></a><a class="link-card" href="mailto:info@esrayamansavci.com"><b>E-posta (kurumsal)</b><span>info@esrayamansavci.com</span></a><a class="link-card" href="tel:+905363807015"><b>Telefon</b><span>+90 (536) 380 70 15</span></a></div>
+    <div class="msg reveal" id="mesaj">
+      <div class="msg-intro">
+        <h3>Mesaj gönderin</h3>
+        <p>Akademik iş birliği, bilimsel yazışma veya genel sorularınız için formu doldurabilirsiniz.</p>
+        <p>Dilerseniz doğrudan <a href="mailto:info@esrayamansavci.com" style="color:var(--rose2)">info@esrayamansavci.com</a> adresine de yazabilirsiniz.</p>
+        <small>Bu form acil durumlar için değildir. Lütfen kimlik bilgisi, tahlil sonucu gibi kişisel sağlık verilerinizi buradan göndermeyin. Mesajınız yalnızca size yanıt vermek için kullanılır.</small>
+      </div>
+      <form id="mform" novalidate>
+        <div class="row2">
+          <div><label for="m-ad">Ad soyad</label><input id="m-ad" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+          <div><label for="m-mail">E-posta</label><input id="m-mail" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+        </div>
+        <div><label for="m-konu">Konu</label>
+          <select id="m-konu" name="topic"><option>Akademik iş birliği</option><option>Bilimsel yazışma</option><option>Eğitim ve kurs</option><option>Diğer</option></select></div>
+        <div><label for="m-msg">Mesajınız</label><textarea id="m-msg" name="message" required maxlength="4000"></textarea></div>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Mesajı gönder</button>
+        <p class="st" id="m-st" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <div class="sec-head reveal" style="margin:34px 0 18px"><h3 style="color:#fff;font-size:1.3rem">Akademik profiller</h3></div>
     <div class="links reveal">
       <a class="link-card" href="https://orcid.org/0000-0002-2262-4274" target="_blank" rel="noopener"><b>ORCID</b><span>0000-0002-2262-4274</span></a>
@@ -535,6 +575,19 @@ function acc(id,lbl){const s=document.getElementById(id),head=s.querySelector('.
  document.addEventListener('click',e=>{const a=e.target.closest('a[href="#'+id+'"]');if(a&&s.classList.contains('collapsed'))set(true)});
  if(location.hash==='#'+id)set(true)}
 acc('kariyer','Kariyeri');acc('yayinlar','Yayınları');
+</script>
+<script>
+(function(){var f=document.getElementById('mform');if(!f)return;var st=document.getElementById('m-st'),btn=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();st.className='st';
+var d=new FormData(f);if(d.get('_honey'))return;
+var n=(d.get('name')||'').trim(),m=(d.get('email')||'').trim(),t=(d.get('message')||'').trim();
+if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||t.length<5){st.className='st err';st.textContent='Lütfen adınızı, geçerli bir e-posta adresini ve mesajınızı yazın.';return}
+btn.disabled=true;st.textContent='Gönderiliyor…';
+var o={name:n,email:m,topic:d.get('topic'),message:t,_subject:'Web sitesinden yeni mesaj: '+d.get('topic'),_template:'table',_captcha:'false'};
+fetch('https://formsubmit.co/ajax/yamansavci@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)})
+.then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();st.className='st ok';st.textContent='Mesajınız iletildi. Teşekkür ederiz, en kısa sürede dönüş yapılacaktır.'}else throw 0})
+.catch(function(){st.className='st err';st.innerHTML='Mesaj gönderilemedi. Lütfen <a href="mailto:info@esrayamansavci.com" style="color:#fff;text-decoration:underline">info@esrayamansavci.com</a> adresine yazın.'})
+.finally(function(){btn.disabled=false})})})();
 </script>
 </body>
 </html>
