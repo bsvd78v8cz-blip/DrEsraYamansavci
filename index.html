@@ -83,6 +83,16 @@ header.scrolled .burger{color:var(--ink)}
 .about .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:start}
 .about h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:22px}
 .about p{color:var(--muted);margin-bottom:16px;font-size:1.04rem}
+.gal{padding:70px 0}
+.gal-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:30px}
+.gal-grid figure{margin:0;position:relative;overflow:hidden;border-radius:22px;background:var(--sand)}
+.gal-grid .g-l{grid-column:span 3}.gal-grid .g-p{grid-column:span 2}
+.gal-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.gal-grid .g-l img{aspect-ratio:3/2}.gal-grid .g-p img{aspect-ratio:4/5}
+.gal-grid figure:hover img{transform:scale(1.04)}
+.gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;font-size:.82rem;color:#fff;background:linear-gradient(transparent,rgba(36,22,49,.78))}
+@media(max-width:760px){.gal-grid{grid-template-columns:1fr 1fr}.gal-grid .g-l{grid-column:span 2}.gal-grid .g-p{grid-column:span 1}}
+@media(prefers-reduced-motion:reduce){.gal-grid img{transition:none}}
 .cvx{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0 8px}
 .cvx-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px}
 .cvx-card h3{font-size:1.15rem;margin-bottom:10px}
@@ -95,7 +105,7 @@ header.scrolled .burger{color:var(--ink)}
 .or{margin:24px 0 0}
 .or img{width:100%;height:auto;border-radius:22px;display:block}
 .or figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
-@media(max-width:760px){.cvx{grid-template-columns:1fr}}
+@media(max-width:760px){.cvx{grid-template-columns:1fr}#iletisim .links{grid-template-columns:1fr !important}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chips span{padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:.84rem;background:#fff}
 .side{background:var(--ink);color:#fff;border-radius:26px;padding:34px;position:relative;overflow:hidden}
@@ -310,6 +320,19 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
   </div>
 </section>
 
+<section class="gal" id="galeri">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Galeri</span><h2>Kongre ve toplantılardan</h2><p>Ulusal ve uluslararası bilimsel toplantılardan kareler.</p></div>
+    <div class="gal-grid">
+      <figure class="g-l reveal"><img src="img/galeri/stand.jpg" alt="Pektus Derneği farkındalık standı" loading="lazy" width="1200"><figcaption>Pektus Derneği farkındalık standı</figcaption></figure>
+      <figure class="g-l reveal"><img src="img/galeri/cwig-phoenix.jpg" alt="24. CWIG Yıllık Kongresi, Phoenix · vakum tedavisi sonuçları sunumu" loading="lazy" width="1200"><figcaption>24. CWIG Yıllık Kongresi, Phoenix · vakum tedavisi sonuçları sunumu</figcaption></figure>
+      <figure class="g-p reveal"><img src="img/galeri/poster-leuven.jpg" alt="26. CWIG Yıllık Toplantısı, Leuven · poster ve olgu sunumu" loading="lazy" width="900"><figcaption>26. CWIG Yıllık Toplantısı, Leuven · poster ve olgu sunumu</figcaption></figure>
+      <figure class="g-p reveal"><img src="img/galeri/cwig-leuven.jpg" alt="26. CWIG Yıllık Toplantısı, Leuven" loading="lazy" width="900"><figcaption>26. CWIG Yıllık Toplantısı, Leuven</figcaption></figure>
+      <figure class="g-p reveal"><img src="img/galeri/pektus-sempozyum.jpg" alt="Pektus Sempozyumu · Haziran 2026" loading="lazy" width="900"><figcaption>Pektus Sempozyumu · Haziran 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="pubs" id="yayinlar">
   <div class="wrap">
     <div class="sec-head reveal"><span class="eyebrow">Akademik Yayınlar</span><h2>Bilimsel yayınlar</h2><p>PubMed, ORCID ve OpenAlex kayıtlarından derlenen yayın listesi. Başlık, yazar veya dergiye göre arayabilirsiniz.</p></div>
@@ -322,7 +345,7 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
 <section class="contact" id="iletisim">
   <div class="wrap">
     <div class="sec-head reveal"><span class="eyebrow" style="color:var(--rose2)">İletişim</span><h2>Ulaşım bilgileri</h2><p>Akademik iş birliği, bilimsel yazışma ve diğer konular için aşağıdaki kanallardan ulaşabilirsiniz.</p></div>
-    <div class="links reveal" style="margin-bottom:18px;grid-template-columns:repeat(2,1fr)"><a class="link-card" href="mailto:yamansavci@gmail.com"><b>E-posta</b><span>yamansavci@gmail.com</span></a><a class="link-card" href="tel:+905363807015"><b>Telefon</b><span>+90 (536) 380 70 15</span></a></div>
+    <div class="links reveal" style="margin-bottom:18px;grid-template-columns:repeat(3,1fr)"><a class="link-card" href="mailto:yamansavci@gmail.com"><b>E-posta</b><span>yamansavci@gmail.com</span></a><a class="link-card" href="mailto:info@esrayamansavci.com"><b>E-posta (kurumsal)</b><span>info@esrayamansavci.com</span></a><a class="link-card" href="tel:+905363807015"><b>Telefon</b><span>+90 (536) 380 70 15</span></a></div>
     <div class="sec-head reveal" style="margin:34px 0 18px"><h3 style="color:#fff;font-size:1.3rem">Akademik profiller</h3></div>
     <div class="links reveal">
       <a class="link-card" href="https://orcid.org/0000-0002-2262-4274" target="_blank" rel="noopener"><b>ORCID</b><span>0000-0002-2262-4274</span></a>
