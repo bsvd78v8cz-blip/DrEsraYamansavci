@@ -97,9 +97,9 @@ header.scrolled .burger{color:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 30px;transition:.3s}
 .card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -26px rgba(36,22,49,.4);border-color:var(--rose2)}
-.card .ic{width:68px;height:68px;border-radius:20px;background:linear-gradient(145deg,#fff,var(--blush));border:1px solid var(--line);display:grid;place-items:center;margin-bottom:20px;color:var(--rose);transition:.35s}
+.card .ic{width:80px;height:80px;border-radius:20px;background:linear-gradient(145deg,#fff,var(--blush));border:1px solid var(--line);display:grid;place-items:center;margin-bottom:20px;color:var(--rose);transition:.35s}
 .card:hover .ic{background:var(--ink);color:#fff;transform:rotate(-4deg) scale(1.06)}
-.card .ic svg{width:38px;height:38px}
+.card .ic svg{width:48px;height:48px}.card .ic .ac{stroke:var(--ink)}.card .ic circle.ac{fill:rgba(36,22,49,.12)}.card:hover .ic .ac{stroke:var(--rose2)}
 .card h3{font-size:1.3rem;margin-bottom:8px}
 .card p{color:var(--muted);font-size:.94rem}
 
@@ -289,12 +289,12 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
 
 <script>
 const ICONS={
-chest:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7v9q-4.5 7 0 14v10M23 13C17 11 11 13 8 19M23 19C17 17 11 19 8 26M23 25C18 24 13 26 10 32M25 13c6-2 12 0 15 6M25 19c6-2 12 0 15 7M25 25c5-1 10 1 13 7"/></svg>',
-mi:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M24 14v20M14 24h20" /><circle cx="24" cy="24" r="4"/></svg>',
-lung:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v13M24 19l-6 7M24 19l6 7M20 14C12 17 7 28 7 37c0 3 2 5 5 4 4-1 8-4 8-10zM28 14c8 3 13 14 13 23 0 3-2 5-5 4-4-1-8-4-8-10z"/><circle cx="14" cy="30" r="3.2"/></svg>',
-pleura:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 12C15 12 8 24 8 34c0 4 3 6 7 5 5-1 11-4 11-11zM26 12v-5M26 7c-5 1-9 3-12 6"/><path d="M31 11c8 3 12 11 12 20" stroke-dasharray="2 3.5"/></svg>',
-trachea:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6h12M18 12h12M18 18h12M18 24h12M24 30v6M24 36l-8 7M24 36l8 7"/></svg>',
-edu:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18L24 8l20 10-20 10zM12 23v10c0 3 6 6 12 6s12-3 12-6V23"/></svg>'};
+chest:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v6M24 12v28" stroke-width="3"/><path d="M22 14C16 11 9 13 6 20M22 20C16 17 9 19 6 27M22 26C17 24 11 26 8 33M22 32C18 31 14 33 12 38M26 14c6-3 13-1 16 6M26 20c6-3 13-1 16 7M26 26c5-2 11 0 14 7M26 32c4-1 8 1 10 6"/><circle class="ac" cx="24" cy="27" r="2.4"/></svg>',
+mi:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="38" height="27" rx="4"/><path d="M17 41h14M24 34v7"/><path d="M24 12v6"/><path d="M22 15c-5 2-8 7-8 12 0 2 1 3 3 2 3-1 5-3 5-7z"/><path d="M26 15c5 2 8 7 8 12 0 2-1 3-3 2-3-1-5-3-5-7z"/><circle class="ac" cx="37" cy="13" r="1.8"/></svg>',
+lung:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v12M24 18l-5 6M24 18l5 6"/><path d="M20 13C12 16 7 27 7 36c0 3 2 5 5 4 4-1 8-4 8-10z"/><path d="M28 13c8 3 13 14 13 23 0 3-2 5-5 4-4-1-8-4-8-10z"/><circle class="ac" cx="14" cy="29" r="3.4"/></svg>',
+pleura:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 15C17 15 12 24 12 32c0 3 2 5 5 4 4-1 8-3 8-8z"/><path class="ac" d="M27 8C14 8 6 21 6 33c0 6 5 9 10 8" stroke-width="2.6"/><path d="M27 8v7"/><path d="M33 20c4 2 7 7 7 13" stroke-dasharray="2 4"/><circle cx="38" cy="38" r="1.8"/><circle cx="33" cy="40" r="1.4"/></svg>',
+trachea:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4v17M29 4v17"/><path d="M19 8h10M19 12h10M19 16h10"/><path d="M19 21l-4 3M29 21l4 3"/><path d="M15 24l-8 9M33 24l8 9M12 29l-6-1M36 29l6-1M9 33l-4 6M39 33l4 6"/><circle class="ac" cx="24" cy="24" r="2.6"/></svg>',
+edu:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L24 7l19 7-19 7z"/><path d="M12 18v9c0 3 5 6 12 6s12-3 12-6v-9"/><path class="ac" d="M43 14v12"/><path d="M13 40h22" /></svg>'};
 const INTERESTS=[
 ['chest','Göğüs duvarı deformiteleri ve tümörleri','Pektus ekskavatum ve karinatum cerrahisi, göğüs duvarı tümörleri ve rekonstrüksiyon.'],
 ['mi','Minimal invaziv torasik cerrahi','Küçük kesilerle yapılan videotorakoskopik yaklaşımlar ve modern teknikler.'],
