@@ -83,6 +83,19 @@ header.scrolled .burger{color:var(--ink)}
 .about .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:start}
 .about h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:22px}
 .about p{color:var(--muted);margin-bottom:16px;font-size:1.04rem}
+.cvx{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0 8px}
+.cvx-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.cvx-card h3{font-size:1.15rem;margin-bottom:10px}
+.cvx-card ul{list-style:none}
+.cvx-card li{padding:9px 0;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.cvx-card li:first-child{border-top:0}
+.cvx-card li b{color:var(--rose);font-weight:600}
+.portrait{margin-bottom:18px}
+.portrait img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;border-radius:26px;display:block;box-shadow:0 18px 40px rgba(36,22,49,.18)}
+.or{margin:24px 0 0}
+.or img{width:100%;height:auto;border-radius:22px;display:block}
+.or figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.cvx{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chips span{padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:.84rem;background:#fff}
 .side{background:var(--ink);color:#fff;border-radius:26px;padding:34px;position:relative;overflow:hidden}
@@ -227,20 +240,22 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
     <div class="reveal">
       <span class="eyebrow">Hakkında</span>
       <h2>Göğüs cerrahisinde klinik deneyim, akademik üretkenlik.</h2>
-      <p>Op. Dr. Esra Yamansavcı Şirzai, göğüs cerrahisi uzmanıdır. Tıp eğitimini Bolu Abant İzzet Baysal Üniversitesi Tıp Fakültesi'nde, göğüs cerrahisi uzmanlık eğitimini ise İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde tamamlamıştır.</p>
-      <p>Çalışmaları göğüs duvarı deformiteleri ve tümörleri, minimal invaziv torasik cerrahi, akciğer kanseri, plevra hastalıkları ve enfeksiyöz akciğer hastalıklarının cerrahisi üzerinde yoğunlaşır. Pektus ekskavatum ve karinatum cerrahisi, trakea ve akciğer rezeksiyonları ile ilgili çok sayıda ulusal ve uluslararası yayını bulunmaktadır.</p>
+      <p>Op. Dr. Esra Yamansavcı Şirzai, göğüs cerrahisi uzmanıdır. Tıp eğitimini Abant İzzet Baysal Üniversitesi Düzce Tıp Fakültesi'nde, göğüs cerrahisi uzmanlık eğitimini ise İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde tamamlamıştır.</p>
+      <p>Çalışmaları göğüs duvarı deformiteleri ve tümörleri, minimal invaziv torasik cerrahi, akciğer kanseri, plevra hastalıkları ve enfeksiyöz akciğer hastalıklarının cerrahisi üzerinde yoğunlaşır. Uluslararası çok merkezli PROTHOR çalışmasında araştırmacı olarak yer almış, pektus cerrahisi alanında kitap editörlüğü yapmıştır. Pektus ekskavatum ve karinatum cerrahisi, trakea ve akciğer rezeksiyonları ile ilgili çok sayıda ulusal ve uluslararası yayını bulunmaktadır.</p>
+      <figure class="or reveal"><img src="img/ameliyathane.jpg" alt="Ameliyathanede" width="1200" height="900" loading="lazy"><figcaption>Ameliyathaneden</figcaption></figure>
       <div class="chips"><span>Türkçe</span><span>İngilizce</span><span>Göğüs Cerrahisi Uzmanı</span></div>
     </div>
+    <div class="reveal portrait"><img src="img/portre.jpg" alt="Op. Dr. Esra Yamansavcı Şirzai" width="720" height="720" loading="lazy"></div>
     <aside class="side reveal">
       <h3>Üyelikler</h3>
       <ul>
         <li>Türk Göğüs Cerrahisi Derneği</li>
         <li>Türk Toraks Derneği</li>
-        <li>Türk Solunum Araştırmaları Derneği</li>
-        <li>European Respiratory Society</li>
-        <li>Chest Wall International Group (CWIG)</li>
-        <li>European Association for Cardio-Thoracic Surgery (EACTS)</li>
+        <li>Pektus Derneği (İstanbul)</li>
+        <li>European Respiratory Society (ERS)</li>
         <li>European Society of Thoracic Surgeons (ESTS)</li>
+        <li>European Association for Cardio-Thoracic Surgery (EACTS)</li>
+        <li>Chest Wall International Group (CWIG)</li>
       </ul>
     </aside>
   </div>
@@ -258,13 +273,39 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
     <div class="sec-head reveal"><span class="eyebrow">Eğitim &amp; Kariyer</span><h2>Eğitim ve kariyer</h2><p>Kamuya açık akademik profillerden derlenen özet.</p></div>
     <div class="acc-body"><div class="acc-in">
       <div class="tl" id="tl">
-        <div class="tl-item"><time>2010</time><h4>Bolu Abant İzzet Baysal Üniversitesi Tıp Fakültesi</h4><p>Tıp fakültesi mezuniyeti.</p></div>
-        <div class="tl-item"><time>Uzmanlık</time><h4>İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi</h4><p>Göğüs cerrahisi uzmanlık eğitimi (2015).</p></div>
-        <div class="tl-item"><time>2020</time><h4>Türk Göğüs Cerrahisi Yeterlik (Board) Belgesi</h4><p>Göğüs cerrahisi yeterlik belgesi.</p></div>
-        <div class="tl-item"><time>Uzman Doktor</time><h4>Marmara Üniversitesi Tıp Fakültesi · Göğüs Cerrahisi</h4><p>Göğüs cerrahisi uzman doktor olarak görev.</p></div>
-        <div class="tl-item"><time>Güncel</time><h4>Sağlık Bilimleri Üniversitesi · İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi</h4><p>Akademik profillerde yer alan güncel kurum bilgisi.</p></div>
+        <div class="tl-item"><time>2003 – 2009</time><h4>Abant İzzet Baysal Üniversitesi Düzce Tıp Fakültesi</h4><p>Tıp fakültesi lisans eğitimi.</p></div>
+        <div class="tl-item"><time>2010 – 2015</time><h4>İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi</h4><p>Göğüs cerrahisi uzmanlık eğitimi. Uzmanlık tezi: Akciğer rezeksiyonlarının rutin preoperatif pulmoner ve kardiyak parametreler üzerindeki etkilerinin değerlendirilmesi.</p></div>
+        <div class="tl-item"><time>2016 – 2021</time><h4>Marmara Üniversitesi Pendik Eğitim ve Araştırma Hastanesi · Göğüs Cerrahisi Kliniği</h4><p>Uzman doktor olarak görev, İstanbul.</p></div>
+        <div class="tl-item"><time>2021</time><h4>Türk Göğüs Cerrahisi Yeterlik Belgesi</h4><p>Göğüs cerrahisi yeterlik (board) belgesi.</p></div>
+        <div class="tl-item"><time>2022 – halen</time><h4>İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi · Göğüs Cerrahisi Kliniği</h4><p>Başasistan olarak görev.</p></div>
       </div>
-      <p class="note">Bu bölümdeki tarihler ve kurum bilgileri ORCID, DergiPark ve kurum özgeçmişinden derlenmiştir; siteyi aktifleştirmeden önce Op. Dr. Şirzai tarafından son kez kontrol edilecektir.</p>
+      <div class="cvx">
+        <div class="cvx-card"><h3>Ödüller</h3><ul>
+          <li><b>2024</b> · CWIG Yıllık Kongresi, Phoenix: En İyi Poster Ödülü ikincisi. “Pektus karinatumlu hastalarda dış kompresif breys uygulamasının sonuçları”</li>
+          <li><b>2024</b> · Türk Toraks Derneği 27. Yıllık Kongresi: Bildiri Ödülü. 9. TNM evreleme önerisinin farklı bir yöntemle doğruluğunun incelenmesi</li>
+          <li><b>2022</b> · TÜSAD 44. Yıllık Kongresi: Bildiri Ödülü. T2 tümörün komşu loba sınırlı invazyonu ve sağkalım</li>
+          <li><b>2013</b> · Türk Toraks Derneği 16. Yıllık Kongresi: Bildiri Ödülü. Küçük hücreli dışı akciğer kanserinde hasta ve doktor gecikmesi</li>
+        </ul></div>
+        <div class="cvx-card"><h3>Davetli konuşmalar</h3><ul>
+          <li><b>2025</b> · Türkiye–Kosova Göğüs Cerrahisi VATS Sempozyumu, Priştine: Pektus canlı cerrahisi</li>
+          <li><b>2023</b> · CWIG 23. Yıllık Kongresi, İstanbul (yerel organizasyon komitesi üyesi): Pektus hastalarının yönetiminde kadın cerrahların rolü</li>
+          <li><b>2019</b> · CWIG Yıllık Kongresi, Pretoria: Lateral torasik genişletme cerrahisi</li>
+          <li><b>2019</b> · Pektus Workshop, Fes, Fas: Pektus canlı cerrahisi</li>
+          <li><b>2022–2026</b> · Ulusal toplantılarda pektus, akciğer kanseri ve neoadjuvan tedavi sonrası cerrahi konularında davetli konuşmalar</li>
+        </ul></div>
+        <div class="cvx-card"><h3>Kurs ve sertifikalar</h3><ul>
+          <li><b>2019</b> · MECOR Level 1 (epidemiyolojik, klinik ve operasyonel araştırma yöntemleri)</li>
+          <li><b>2011</b> · Deney Hayvanları Kullanım Sertifikası, Dokuz Eylül Üniversitesi</li>
+          <li><b>2014</b> · Endoskopik Torasik Sempatektomi kursu; Uniportal VATS canlı cerrahi sempozyumu, A Coruña</li>
+        </ul></div>
+        <div class="cvx-card"><h3>Araştırma ve eğitim</h3><ul>
+          <li>Uluslararası çok merkezli PROTHOR çalışması (ESAIC, 74 merkez, 28 ülke): araştırmacı</li>
+          <li>TÜBİTAK 1812 BİGG Yatırım: kişiye özel pektus karinatum ortezi projesi, danışman</li>
+          <li>Tıpta uzmanlık tezi danışmanlığı (2021–2026)</li>
+          <li>Kitap: “Olgularla Pektus Deformitelerine Yaklaşım” (2025), sayı editörü</li>
+        </ul></div>
+      </div>
+      <p class="note">Bu bölüm Op. Dr. Şirzai'nin güncel özgeçmişinden derlenmiştir. Kongre ve toplantı katılımlarının tam listesi özgeçmişte yer almaktadır.</p>
     </div></div>
   </div>
 </section>
