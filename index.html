@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Doç. Dr. Esra Yamansavcı Şirzai | Göğüs Cerrahisi Uzmanı</title>
@@ -58,8 +59,8 @@ header.scrolled .burger{color:var(--ink)}
 .hero .title{font-size:1.1rem;color:#f3c5d2;margin-bottom:22px;letter-spacing:.04em}
 .hero p.lead{color:rgba(255,255,255,.78);max-width:520px;font-size:1.06rem;margin-bottom:32px}
 .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
-.hero-art{position:relative;aspect-ratio:1/1;max-width:480px;margin-inline:auto;width:100%}
-.hero-art svg{width:100%;height:100%;overflow:visible}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:520px;margin-inline:auto;width:100%}
+.hero-art canvas{width:100%;height:100%;display:block;position:relative;z-index:1;cursor:grab;touch-action:pan-y}.hero-art canvas:active{cursor:grabbing}
 .rib{fill:none;stroke:#f3c5d2;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease forwards}
 .rib.r2{animation-delay:.25s}.rib.r3{animation-delay:.5s}.rib.r4{animation-delay:.75s}.rib.r5{animation-delay:1s}.rib.r6{animation-delay:1.25s}
 .stern{stroke:var(--rose2);stroke-width:3.4}
@@ -203,24 +204,7 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="halo"></div>
-      <svg viewBox="0 0 400 400">
-        <g fill="none">
-          <path class="rib stern" pathLength="1" d="M200 70 V108 Q192 160 200 215 V310"/>
-          <path class="rib" pathLength="1" d="M196 108 C150 92 100 108 76 150"/>
-          <path class="rib" pathLength="1" d="M204 108 C250 92 300 108 324 150"/>
-          <path class="rib r2" pathLength="1" d="M195 140 C145 126 92 146 66 196"/>
-          <path class="rib r2" pathLength="1" d="M205 140 C255 126 308 146 334 196"/>
-          <path class="rib r3" pathLength="1" d="M194 172 C146 160 98 182 76 236"/>
-          <path class="rib r3" pathLength="1" d="M206 172 C254 160 302 182 324 236"/>
-          <path class="rib r4" pathLength="1" d="M194 204 C152 196 112 216 96 268"/>
-          <path class="rib r4" pathLength="1" d="M206 204 C248 196 288 216 304 268"/>
-          <path class="rib r5" pathLength="1" d="M196 236 C162 232 134 250 124 292"/>
-          <path class="rib r5" pathLength="1" d="M204 236 C238 232 266 250 276 292"/>
-          <path class="rib r6" pathLength="1" d="M198 268 C176 266 160 280 154 308"/>
-          <path class="rib r6" pathLength="1" d="M202 268 C224 266 240 280 246 308"/>
-        </g>
-        <g class="spine"><circle cx="200" cy="330" r="3"/><circle cx="200" cy="345" r="3" style="animation-delay:.4s"/><circle cx="200" cy="360" r="3" style="animation-delay:.8s"/></g>
-      </svg>
+      <canvas id="chest" aria-label="Dönen 3 boyutlu göğüs duvarı modeli"></canvas>
       <span class="tag t1">Göğüs duvarı</span><span class="tag t2">Minimal invaziv</span><span class="tag t3">Akciğer kanseri</span>
     </div>
   </div>
@@ -252,7 +236,7 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
         <li>Türk Toraks Derneği</li>
         <li>Türk Solunum Araştırmaları Derneği</li>
         <li>European Respiratory Society</li>
-        <li>Chest Wall International Group</li>
+        <li>Chest Wall International Group (CWIG) · Üye, Haziran 2027</li>
       </ul>
     </aside>
   </div>
@@ -270,13 +254,13 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
     <div class="sec-head reveal"><span class="eyebrow">Eğitim &amp; Kariyer</span><h2>Eğitim ve kariyer</h2><p>Kamuya açık akademik profillerden derlenen özet.</p></div>
     <div class="acc-body"><div class="acc-in">
       <div class="tl" id="tl">
-        <div class="tl-item"><time>Lisans</time><h4>Bolu Abant İzzet Baysal Üniversitesi Tıp Fakültesi</h4><p>Tıp eğitimi.</p></div>
+        <div class="tl-item"><time>2010</time><h4>Bolu Abant İzzet Baysal Üniversitesi Tıp Fakültesi</h4><p>Tıp fakültesi mezuniyeti.</p></div>
         <div class="tl-item"><time>Uzmanlık</time><h4>İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi</h4><p>Göğüs cerrahisi uzmanlık eğitimi (2015).</p></div>
         <div class="tl-item"><time>2020</time><h4>Türk Göğüs Cerrahisi Yeterlik (Board) Belgesi</h4><p>Göğüs cerrahisi yeterlik belgesi.</p></div>
         <div class="tl-item"><time>Uzman Doktor</time><h4>Marmara Üniversitesi Tıp Fakültesi · Göğüs Cerrahisi</h4><p>Göğüs cerrahisi uzman doktor olarak görev.</p></div>
         <div class="tl-item"><time>Güncel</time><h4>Sağlık Bilimleri Üniversitesi · İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi</h4><p>Akademik profillerde yer alan güncel kurum bilgisi.</p></div>
       </div>
-      <p class="note">Bu bölümdeki tarihler ve kurum bilgileri ORCID, DergiPark ve kurum özgeçmişinden derlenmiştir; yayına almadan önce Doç. Dr. Şirzai tarafından doğrulanmalıdır.</p>
+      <p class="note">Bu bölümdeki tarihler ve kurum bilgileri ORCID, DergiPark ve kurum özgeçmişinden derlenmiştir; siteyi aktifleştirmeden önce Doç. Dr. Şirzai tarafından son kez kontrol edilecektir.</p>
     </div></div>
   </div>
 </section>
@@ -301,7 +285,7 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
     <div class="inst reveal">Kurum: Sağlık Bilimleri Üniversitesi, İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi, Göğüs Cerrahisi Kliniği.<br><span style="opacity:.7;font-size:.86rem">Bu sayfa genel bilgilendirme amaçlıdır; tıbbi tavsiye yerine geçmez. Randevu ve klinik bilgi için ilgili kurumla iletişime geçiniz.</span></div>
   </div>
 </section>
-<footer><div class="wrap">© 2026 Doç. Dr. Esra Yamansavcı Şirzai · Taslak önizleme – yayın öncesi onay gerekir.</div></footer>
+<footer><div class="wrap">© 2026 Doç. Dr. Esra Yamansavcı Şirzai · Site ilerleyen zamanda aktifleştirilecektir.</div></footer>
 
 <script>
 const ICONS={
@@ -319,6 +303,49 @@ const INTERESTS=[
 ['trachea','Trakea ve bronkoskopik tedavi','Trakea rezeksiyonu ve bronkoskopik tedavi yöntemleri.'],
 ['edu','Eğitim ve araştırma','Göğüs cerrahisi eğitimi, akciğer enfeksiyonlarının cerrahisi ve toraks travması.']];
 document.getElementById('cards').innerHTML=INTERESTS.map(i=>'<article class="card reveal"><div class="ic">'+ICONS[i[0]]+'</div><h3>'+i[1]+'</h3><p>'+i[2]+'</p></article>').join('');
+
+
+/* 3D CHEST WALL (BodyParts3D) */
+(()=>{
+const cv=document.getElementById('chest');if(!window.THREE||!cv)return;
+const T=THREE,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputEncoding=T.sRGBEncoding;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,60);
+scene.add(new T.AmbientLight(0xd9c4f5,.42));
+const k=new T.DirectionalLight(0xfff1e6,.95);k.position.set(-3,4,6);scene.add(k);
+const f=new T.DirectionalLight(0xb48cff,.8);f.position.set(5,-1,3);scene.add(f);
+const r=new T.DirectionalLight(0xff8fb2,1.2);r.position.set(0,2,-6);scene.add(r);
+const model=new T.Group();scene.add(model);
+const COL=[[.86,.5,.62],[.62,.55,.52],[.78,.72,.66],[.72,.66,.6]].map(c=>new T.Color(c[0],c[1],c[2]));
+function geo(buf,m){
+ const g=new T.BufferGeometry(),q=new Uint16Array(buf,m.pos,m.nv*3),p=new Float32Array(m.nv*3);
+ for(let i=0;i<m.nv;i++){p[i*3]=q[i*3]*m.sc+m.mn[0];p[i*3+1]=q[i*3+1]*m.sc+m.mn[1];p[i*3+2]=q[i*3+2]*m.sc+m.mn[2]}
+ g.setAttribute('position',new T.BufferAttribute(p,3));
+ g.setIndex(new T.BufferAttribute(new Uint32Array(buf.slice(m.idx,m.idx+m.nf*12)),1));g.computeVertexNormals();
+ const c8=new Uint8Array(buf,m.col,m.nv*2),col=new Float32Array(m.nv*3);
+ for(let i=0;i<m.nv;i++){const b=COL[c8[i*2]],mo=.88+.2*(c8[i*2+1]/255);col[i*3]=Math.min(1,b.r*mo);col[i*3+1]=Math.min(1,b.g*mo);col[i*3+2]=Math.min(1,b.b*mo)}
+ g.setAttribute('color',new T.BufferAttribute(col,3));return g}
+new Promise((ok,no)=>{const s=document.createElement('script');s.src='chest-data.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).then(()=>{
+ const meta=window.CHEST.meta,bs=atob(window.CHEST.b64),u8=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)u8[i]=bs.charCodeAt(i);const buf=u8.buffer;
+ const mat=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.55,metalness:0,clearcoat:.25,clearcoatRoughness:.4});
+ meta.forEach(m=>model.add(new T.Mesh(geo(buf,m),mat)));resize()}).catch(e=>console.warn('chest model failed',e));
+const N=120,pp=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),rr=2.4+Math.random()*1.6;pp[i*3]=rr*Math.sin(b)*Math.cos(a);pp[i*3+1]=rr*Math.cos(b)*.9;pp[i*3+2]=rr*Math.sin(b)*Math.sin(a)}
+const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
+const motes=new T.Points(pg,new T.PointsMaterial({color:0xf3c5d2,size:.045,transparent:true,opacity:.6,blending:T.AdditiveBlending,depthWrite:false}));scene.add(motes);
+function resize(){const b=cv.getBoundingClientRect();if(!b.width)return;renderer.setSize(b.width,b.height,false);cam.aspect=b.width/b.height;
+ const t=Math.tan(cam.fov*Math.PI/360),d=Math.max(4.6/(2*t),4.4/cam.aspect/(2*t));cam.position.set(0,0,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+resize();addEventListener('resize',resize);
+let mx=0,my=0,tx=0,ty=0,drag=false,dx=0,vis=true,user=0;
+document.querySelector('.hero').addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+cv.addEventListener('pointerdown',e=>{drag=true;dx=e.clientX});addEventListener('pointerup',()=>drag=false);
+cv.addEventListener('pointermove',e=>{if(drag){user+=(e.clientX-dx)*.01;dx=e.clientX}});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+const clock=new T.Clock();
+(function loop(){requestAnimationFrame(loop);if(!vis)return;const t=reduce?0:clock.getElapsedTime();
+ tx+=(mx-tx)*.05;ty+=(my-ty)*.05;model.rotation.y=t*.55+user;model.rotation.x=.06+ty*.2;model.position.y=Math.sin(t*.9)*.04;
+ motes.rotation.y=t*.06;renderer.render(scene,cam)})();
+})();
 
 /* header / progress / burger */
 const hd=document.getElementById('top'),pr=document.getElementById('prog');
