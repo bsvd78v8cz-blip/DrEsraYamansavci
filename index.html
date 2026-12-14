@@ -333,12 +333,14 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
   </div>
 </section>
 
-<section class="pubs" id="yayinlar">
+<section class="pubs acc-sec" id="yayinlar">
   <div class="wrap">
     <div class="sec-head reveal"><span class="eyebrow">Akademik Yayınlar</span><h2>Bilimsel yayınlar</h2><p>PubMed, ORCID ve OpenAlex kayıtlarından derlenen yayın listesi. Başlık, yazar veya dergiye göre arayabilirsiniz.</p></div>
+    <div class="acc-body"><div class="acc-in">
     <div class="tools reveal"><input id="q" type="search" placeholder="Yayın ara…" aria-label="Yayın ara"><select id="yr" aria-label="Yıl"><option value="">Tüm yıllar</option></select><select id="ty" aria-label="Tür"><option value="">Tüm türler</option><option>Makale</option><option>Kitap bölümü</option><option>Bildiri</option></select><span id="cnt" class="count"></span></div>
     <div id="list"></div>
     <button class="btn btn-dark" id="more">Daha fazla göster</button>
+    </div></div>
   </div>
 </section>
 
@@ -452,13 +454,14 @@ function render(){
 ['q','yr','ty'].forEach(i=>$(i).addEventListener('input',()=>{shown=25;render()}));
 $('more').onclick=()=>{shown+=40;render()};
 
-/* accordion for career */
-(()=>{const s=document.getElementById('kariyer'),head=s.querySelector('.sec-head');
- const b=document.createElement('button');b.className='acc-btn';b.type='button';b.innerHTML='<span>Kariyeri göster</span> <i></i>';head.appendChild(b);
- function set(o){s.classList.toggle('collapsed',!o);b.firstChild.textContent=o?'Kapat':'Kariyeri göster';b.setAttribute('aria-expanded',o);if(o)setTimeout(onS,600)}
+/* accordions */
+function acc(id,lbl){const s=document.getElementById(id),head=s.querySelector('.sec-head');
+ const b=document.createElement('button');b.className='acc-btn';b.type='button';b.innerHTML='<span>'+lbl+' göster</span> <i></i>';head.appendChild(b);
+ function set(o){s.classList.toggle('collapsed',!o);b.firstChild.textContent=o?'Kapat':lbl+' göster';b.setAttribute('aria-expanded',o);if(o)setTimeout(onS,600)}
  b.onclick=()=>set(s.classList.contains('collapsed'));set(false);
- document.addEventListener('click',e=>{const a=e.target.closest('a[href="#kariyer"]');if(a&&s.classList.contains('collapsed'))set(true)});
- if(location.hash==='#kariyer')set(true)})();
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#'+id+'"]');if(a&&s.classList.contains('collapsed'))set(true)});
+ if(location.hash==='#'+id)set(true)}
+acc('kariyer','Kariyeri');acc('yayinlar','Yayınları');
 </script>
 </body>
 </html>
