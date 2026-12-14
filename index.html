@@ -227,6 +227,49 @@ dialog#dlg[open]{animation:dlgin .35s ease both;display:flex;flex-direction:colu
 .inst{margin-top:34px;padding:22px 26px;border-radius:18px;background:rgba(255,255,255,.07);font-size:.95rem;color:rgba(255,255,255,.85)}
 footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.82rem}
 
+
+/* LANGUAGE PICKER */
+.lang{position:relative}
+.lang-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid rgba(255,255,255,.38);color:rgba(255,255,255,.92);font:inherit;font-size:.8rem;font-weight:600;letter-spacing:.07em;padding:8px 13px;border-radius:999px;cursor:pointer;min-height:40px;transition:border-color .2s,color .2s,background .2s}
+.lang-btn svg{width:18px;height:18px;flex:none}
+.lang-btn:hover{border-color:var(--rose2);color:#fff}
+header.scrolled .lang-btn{color:var(--ink);border-color:var(--line)}
+header.scrolled .lang-btn:hover{border-color:var(--rose);color:var(--rose)}
+.lang-menu{position:absolute;top:calc(100% + 12px);right:0;min-width:178px;list-style:none;padding:6px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 60px -22px rgba(36,22,49,.5);display:none;z-index:5}
+.lang.open .lang-menu{display:block}
+.lang-menu button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:start;padding:11px 14px;border:0;background:none;font:inherit;font-size:.95rem;color:var(--text);border-radius:10px;cursor:pointer;min-height:44px}
+.lang-menu button small{font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
+.lang-menu button:hover{background:var(--blush)}
+.lang-menu button[aria-selected=true]{color:var(--rose);font-weight:600}
+html:not([lang=tr]) nav ul{gap:18px}
+html:not([lang=tr]) nav a{font-size:.86rem}
+body{overflow-wrap:break-word}
+/* RTL (Arabic) */
+html[lang=ar]{--serif:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Times New Roman",serif;--sans:"Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif}
+html[lang=ar] *{letter-spacing:0!important}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] h4{line-height:1.35}
+html[dir=rtl] #prog{left:auto;right:0}
+html[dir=rtl] .tag.t1{left:auto;right:-4%}html[dir=rtl] .tag.t2{right:auto;left:-6%}html[dir=rtl] .tag.t3{left:auto;right:2%}
+html[dir=rtl] .dlg-x{right:auto;left:16px}
+html[dir=rtl] .dlg-in h2{padding-right:0;padding-left:44px}
+html[dir=rtl] .tl{padding-left:0;padding-right:34px}
+html[dir=rtl] .tl::before,html[dir=rtl] .tl::after{left:auto;right:8px}
+html[dir=rtl] .tl-item::before{left:auto;right:-35px}
+html[dir=rtl] .side::after{right:auto;left:-60px}
+html[dir=rtl] .lang-menu{right:auto;left:0}
+html[dir=rtl] .tl-item time{direction:ltr;unicode-bidi:isolate;display:inline-block}
+html[dir=rtl] .card .more i{transform:rotate(-135deg)}
+@media (max-width:1000px){
+ .lang-btn{display:none}
+ .lang-menu{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;background:none;border:0;box-shadow:none;padding:0;min-width:0;margin-top:6px}
+ .lang-menu li{list-style:none}
+ .lang-menu button{width:auto;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 16px;min-height:44px}
+ .lang-menu button small{display:none}
+ .lang-menu button:hover{background:rgba(255,255,255,.12)}
+ .lang-menu button[aria-selected=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+ html[dir=rtl] .lang-menu{left:auto}
+}
+
 /* REVEAL */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
@@ -250,15 +293,16 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
 <div id="prog"></div>
 <header id="top">
   <div class="wrap nav">
-    <a href="#top" class="brand"><i>EY</i><span>Op. Dr. Esra Yamansavcı Şirzai</span></a>
-    <button class="burger" aria-label="Menüyü aç" aria-expanded="false">☰</button>
-    <nav aria-label="Ana menü">
+    <a href="#top" class="brand"><i>EY</i><span data-i="s0">Op. Dr. Esra Yamansavcı Şirzai</span></a>
+    <button data-ia="aria-label=a0" class="burger" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+    <nav data-ia="aria-label=a1" aria-label="Ana menü">
       <ul>
-        <li><a href="#hakkinda">Hakkında</a></li>
-        <li><a href="#ilgi">İlgi Alanları</a></li>
-        <li><a href="#kariyer">Eğitim &amp; Kariyer</a></li>
-        <li><a href="#yayinlar">Yayınlar</a></li>
-        <li><a class="cta" href="#iletisim">İletişim</a></li>
+        <li><a data-i="s1" href="#hakkinda">Hakkında</a></li>
+        <li><a data-i="s2" href="#ilgi">İlgi Alanları</a></li>
+        <li><a data-i="s3" href="#kariyer">Eğitim &amp; Kariyer</a></li>
+        <li><a data-i="s4" href="#yayinlar">Yayınlar</a></li>
+        <li><a data-i="s5" class="cta" href="#iletisim">İletişim</a></li>
+        <li class="lang"><button type="button" class="lang-btn" id="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Dil / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="langcode">TR</span></button><ul class="lang-menu" id="langmenu" role="listbox" aria-label="Dil / Language"></ul></li>
       </ul>
     </nav>
   </div>
@@ -268,54 +312,53 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap grid">
     <div>
-      <span class="kick">Göğüs Cerrahisi</span>
-      <h1>Esra <em>Yamansavcı</em> Şirzai</h1>
-      <div class="title">Op. Dr. · Göğüs Cerrahisi Uzmanı</div>
-      <p class="lead">Göğüs duvarı deformiteleri ve tümörleri, minimal invaziv torasik cerrahi ve akciğer kanseri alanlarında klinik ve akademik çalışmalar.</p>
+      <span data-i="s6" class="kick">Göğüs Cerrahisi</span>
+      <h1 data-i="s7">Esra <em>Yamansavcı</em> Şirzai</h1>
+      <div data-i="s8" class="title">Op. Dr. · Göğüs Cerrahisi Uzmanı</div>
+      <p data-i="s9" class="lead">Göğüs duvarı deformiteleri ve tümörleri, minimal invaziv torasik cerrahi ve akciğer kanseri alanlarında klinik ve akademik çalışmalar.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#yayinlar">Akademik yayınlar</a>
-        <a class="btn btn-ghost" href="#hakkinda">Özgeçmiş</a>
+        <a data-i="s10" class="btn btn-primary" href="#yayinlar">Akademik yayınlar</a>
+        <a data-i="s11" class="btn btn-ghost" href="#hakkinda">Özgeçmiş</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="halo"></div>
       <canvas id="chest" aria-label="Dönen 3 boyutlu göğüs duvarı modeli"></canvas>
-      <span class="tag t1">Göğüs duvarı</span><span class="tag t2">Minimal invaziv</span><span class="tag t3">Akciğer kanseri</span>
+      <span data-i="s12" class="tag t1">Göğüs duvarı</span><span data-i="s13" class="tag t2">Minimal invaziv</span><span data-i="s14" class="tag t3">Akciğer kanseri</span>
     </div>
   </div>
-  <div class="scroll-hint">Kaydırın</div>
+  <div data-i="s15" class="scroll-hint">Kaydırın</div>
 </section>
 
 <div class="stats">
   <div class="wrap stats-grid">
-    <div class="stat reveal"><b data-count="art">–</b><span>makale</span></div>
-    <div class="stat reveal"><b data-count="cha">–</b><span>kitap bölümü</span></div>
-    <div class="stat reveal"><b data-count="abs">–</b><span>bildiri / sunum</span></div>
-    <div class="stat reveal"><b data-count="yrs">–</b><span>yıllık yayın geçmişi</span></div>
+    <div class="stat reveal"><b data-count="art">–</b><span data-i="s16">makale</span></div>
+    <div class="stat reveal"><b data-count="cha">–</b><span data-i="s17">kitap bölümü</span></div>
+    <div class="stat reveal"><b data-count="abs">–</b><span data-i="s18">bildiri / sunum</span></div>
+    <div class="stat reveal"><b data-count="yrs">–</b><span data-i="s19">yıllık yayın geçmişi</span></div>
   </div>
 </div>
 
 <section class="about" id="hakkinda">
   <div class="wrap grid">
     <div class="reveal">
-      <span class="eyebrow">Hakkında</span>
-      <h2>Göğüs cerrahisinde klinik deneyim, akademik üretkenlik.</h2>
-      <p>Op. Dr. Esra Yamansavcı Şirzai, göğüs cerrahisi uzmanıdır. Tıp eğitimini Abant İzzet Baysal Üniversitesi Düzce Tıp Fakültesi'nde, göğüs cerrahisi uzmanlık eğitimini ise İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde tamamlamıştır.</p>
-      <p>Çalışmaları göğüs duvarı deformiteleri ve tümörleri, minimal invaziv torasik cerrahi, akciğer kanseri, plevra hastalıkları ve enfeksiyöz akciğer hastalıklarının cerrahisi üzerinde yoğunlaşır. Uluslararası çok merkezli PROTHOR çalışmasında araştırmacı olarak yer almış, pektus cerrahisi alanında kitap editörlüğü yapmıştır. Pektus ekskavatum ve karinatum cerrahisi, trakea ve akciğer rezeksiyonları ile ilgili çok sayıda ulusal ve uluslararası yayını bulunmaktadır.</p>
-      <figure class="or reveal"><img src="img/ameliyathane.jpg" alt="Ameliyathanede" width="1200" height="900" loading="lazy"><figcaption>Ameliyathaneden</figcaption></figure>
-      <div class="chips"><span>Türkçe</span><span>İngilizce</span><span>Göğüs Cerrahisi Uzmanı</span></div>
+      <span data-i="s20" class="eyebrow">Hakkında</span>
+      <h2 data-i="s21">Göğüs cerrahisinde klinik deneyim, akademik üretkenlik.</h2>
+      <p data-i="s22">Op. Dr. Esra Yamansavcı Şirzai, göğüs cerrahisi uzmanıdır. Tıp eğitimini Abant İzzet Baysal Üniversitesi Düzce Tıp Fakültesi'nde, göğüs cerrahisi uzmanlık eğitimini ise İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde tamamlamıştır.</p>
+      <p data-i="s23">Çalışmaları göğüs duvarı deformiteleri ve tümörleri, minimal invaziv torasik cerrahi, akciğer kanseri, plevra hastalıkları ve enfeksiyöz akciğer hastalıklarının cerrahisi üzerinde yoğunlaşır. Uluslararası çok merkezli PROTHOR çalışmasında araştırmacı olarak yer almış, pektus cerrahisi alanında kitap editörlüğü yapmıştır. Pektus ekskavatum ve karinatum cerrahisi, trakea ve akciğer rezeksiyonları ile ilgili çok sayıda ulusal ve uluslararası yayını bulunmaktadır.</p>
+      <figure class="or reveal"><img data-ia="alt=a2" src="img/ameliyathane.jpg" alt="Ameliyathanede" width="1200" height="900" loading="lazy"><figcaption data-i="s24">Ameliyathaneden</figcaption></figure>
     </div>
-    <div class="aboutcol"><div class="reveal portrait"><img src="img/portre.jpg" alt="Op. Dr. Esra Yamansavcı Şirzai" width="800" height="800" loading="lazy"></div>
+    <div class="aboutcol"><div class="reveal portrait"><img data-ia="alt=a3" src="img/portre.jpg" alt="Op. Dr. Esra Yamansavcı Şirzai" width="800" height="800" loading="lazy"></div>
     <aside class="side reveal">
-      <h3>Üyelikler</h3>
+      <h3 data-i="s25">Üyelikler</h3>
       <ul>
-        <li>Türk Göğüs Cerrahisi Derneği</li>
-        <li>Türk Toraks Derneği</li>
-        <li>Pektus Derneği (İstanbul)</li>
-        <li>European Respiratory Society (ERS)</li>
-        <li>European Society of Thoracic Surgeons (ESTS)</li>
-        <li>European Association for Cardio-Thoracic Surgery (EACTS)</li>
-        <li>Chest Wall International Group (CWIG)</li>
+        <li data-i="s26">Türk Göğüs Cerrahisi Derneği</li>
+        <li data-i="s27">Türk Toraks Derneği</li>
+        <li data-i="s28">Pektus Derneği (İstanbul)</li>
+        <li data-i="s29">European Respiratory Society (ERS)</li>
+        <li data-i="s30">European Society of Thoracic Surgeons (ESTS)</li>
+        <li data-i="s31">European Association for Cardio-Thoracic Surgery (EACTS)</li>
+        <li data-i="s32">Chest Wall International Group (CWIG)</li>
       </ul>
     </aside></div>
   </div>
@@ -323,114 +366,120 @@ footer{background:#150d1e;color:rgba(255,255,255,.55);padding:30px 0;font-size:.
 
 <section class="interests" id="ilgi">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">İlgi Alanları</span><h2>Çalışma alanları</h2><p>Klinik ve akademik çalışmaların yoğunlaştığı başlıklar.</p></div>
+    <div class="sec-head reveal"><span data-i="s33" class="eyebrow">İlgi Alanları</span><h2 data-i="s34">Çalışma alanları</h2><p data-i="s35">Klinik ve akademik çalışmaların yoğunlaştığı başlıklar.</p></div>
     <div class="cards" id="cards"></div>
   </div>
 </section>
 
 <section class="acc-sec" id="kariyer">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Eğitim &amp; Kariyer</span><h2>Eğitim ve kariyer</h2><p>Kamuya açık akademik profillerden derlenen özet.</p></div>
+    <div class="sec-head reveal"><span data-i="s36" class="eyebrow">Eğitim &amp; Kariyer</span><h2 data-i="s37">Eğitim ve kariyer</h2><p data-i="s38">Kamuya açık akademik profillerden derlenen özet.</p></div>
     <div class="acc-body"><div class="acc-in">
       <div class="tl" id="tl">
-        <div class="tl-item"><time>2003 – 2009</time><h4>Abant İzzet Baysal Üniversitesi Düzce Tıp Fakültesi</h4><p>Tıp fakültesi lisans eğitimi.</p></div>
-        <div class="tl-item"><time>2010 – 2015</time><h4>İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi</h4><p>Göğüs cerrahisi uzmanlık eğitimi. Uzmanlık tezi: Akciğer rezeksiyonlarının rutin preoperatif pulmoner ve kardiyak parametreler üzerindeki etkilerinin değerlendirilmesi.</p></div>
-        <div class="tl-item"><time>2016 – 2021</time><h4>Marmara Üniversitesi Pendik Eğitim ve Araştırma Hastanesi · Göğüs Cerrahisi Kliniği</h4><p>Uzman doktor olarak görev, İstanbul.</p></div>
-        <div class="tl-item"><time>2021</time><h4>Türk Göğüs Cerrahisi Yeterlik Belgesi</h4><p>Göğüs cerrahisi yeterlik (board) belgesi.</p></div>
-        <div class="tl-item"><time>2022 – halen</time><h4>İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi · Göğüs Cerrahisi Kliniği</h4><p>Başasistan olarak görev.</p></div>
+        <div class="tl-item"><time>2003 – 2009</time><h4 data-i="s39">Abant İzzet Baysal Üniversitesi Düzce Tıp Fakültesi</h4><p data-i="s40">Tıp fakültesi lisans eğitimi.</p></div>
+        <div class="tl-item"><time>2010 – 2015</time><h4 data-i="s41">İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi</h4><p data-i="s42">Göğüs cerrahisi uzmanlık eğitimi. Uzmanlık tezi: Akciğer rezeksiyonlarının rutin preoperatif pulmoner ve kardiyak parametreler üzerindeki etkilerinin değerlendirilmesi.</p></div>
+        <div class="tl-item"><time>2016 – 2021</time><h4 data-i="s43">Marmara Üniversitesi Pendik Eğitim ve Araştırma Hastanesi · Göğüs Cerrahisi Kliniği</h4><p data-i="s44">Uzman doktor olarak görev, İstanbul.</p></div>
+        <div class="tl-item"><time>2021</time><h4 data-i="s45">Türk Göğüs Cerrahisi Yeterlik Belgesi</h4><p data-i="s46">Göğüs cerrahisi yeterlik (board) belgesi.</p></div>
+        <div class="tl-item"><time data-i="s47">2022 – halen</time><h4 data-i="s48">İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi · Göğüs Cerrahisi Kliniği</h4><p data-i="s49">Başasistan olarak görev.</p></div>
       </div>
       <div class="cvx">
-        <div class="cvx-card"><h3>Ödüller</h3><ul>
-          <li><b>2024</b> · CWIG Yıllık Kongresi, Phoenix: En İyi Poster Ödülü ikincisi. “Pektus karinatumlu hastalarda dış kompresif breys uygulamasının sonuçları”</li>
-          <li><b>2024</b> · Türk Toraks Derneği 27. Yıllık Kongresi: Bildiri Ödülü. 9. TNM evreleme önerisinin farklı bir yöntemle doğruluğunun incelenmesi</li>
-          <li><b>2022</b> · TÜSAD 44. Yıllık Kongresi: Bildiri Ödülü. T2 tümörün komşu loba sınırlı invazyonu ve sağkalım</li>
-          <li><b>2013</b> · Türk Toraks Derneği 16. Yıllık Kongresi: Bildiri Ödülü. Küçük hücreli dışı akciğer kanserinde hasta ve doktor gecikmesi</li>
+        <div class="cvx-card"><h3 data-i="s50">Ödüller</h3><ul>
+          <li data-i="s51"><b>2024</b> · CWIG Yıllık Kongresi, Phoenix: En İyi Poster Ödülü ikincisi. “Pektus karinatumlu hastalarda dış kompresif breys uygulamasının sonuçları”</li>
+          <li data-i="s52"><b>2024</b> · Türk Toraks Derneği 27. Yıllık Kongresi: Bildiri Ödülü. 9. TNM evreleme önerisinin farklı bir yöntemle doğruluğunun incelenmesi</li>
+          <li data-i="s53"><b>2022</b> · TÜSAD 44. Yıllık Kongresi: Bildiri Ödülü. T2 tümörün komşu loba sınırlı invazyonu ve sağkalım</li>
+          <li data-i="s54"><b>2013</b> · Türk Toraks Derneği 16. Yıllık Kongresi: Bildiri Ödülü. Küçük hücreli dışı akciğer kanserinde hasta ve doktor gecikmesi</li>
         </ul></div>
-        <div class="cvx-card"><h3>Davetli konuşmalar</h3><ul>
-          <li><b>2025</b> · Türkiye–Kosova Göğüs Cerrahisi VATS Sempozyumu, Priştine: Pektus canlı cerrahisi</li>
-          <li><b>2023</b> · CWIG 23. Yıllık Kongresi, İstanbul (yerel organizasyon komitesi üyesi): Pektus hastalarının yönetiminde kadın cerrahların rolü</li>
-          <li><b>2019</b> · CWIG Yıllık Kongresi, Pretoria: Lateral torasik genişletme cerrahisi</li>
-          <li><b>2019</b> · Pektus Workshop, Fes, Fas: Pektus canlı cerrahisi</li>
-          <li><b>2022–2026</b> · Ulusal toplantılarda pektus, akciğer kanseri ve neoadjuvan tedavi sonrası cerrahi konularında davetli konuşmalar</li>
+        <div class="cvx-card"><h3 data-i="s55">Davetli konuşmalar</h3><ul>
+          <li data-i="s56"><b>2025</b> · Türkiye–Kosova Göğüs Cerrahisi VATS Sempozyumu, Priştine: Pektus canlı cerrahisi</li>
+          <li data-i="s57"><b>2023</b> · CWIG 23. Yıllık Kongresi, İstanbul (yerel organizasyon komitesi üyesi): Pektus hastalarının yönetiminde kadın cerrahların rolü</li>
+          <li data-i="s58"><b>2019</b> · CWIG Yıllık Kongresi, Pretoria: Lateral torasik genişletme cerrahisi</li>
+          <li data-i="s59"><b>2019</b> · Pektus Workshop, Fes, Fas: Pektus canlı cerrahisi</li>
+          <li data-i="s60"><b>2022–2026</b> · Ulusal toplantılarda pektus, akciğer kanseri ve neoadjuvan tedavi sonrası cerrahi konularında davetli konuşmalar</li>
         </ul></div>
-        <div class="cvx-card"><h3>Kurs ve sertifikalar</h3><ul>
-          <li><b>2019</b> · MECOR Level 1 (epidemiyolojik, klinik ve operasyonel araştırma yöntemleri)</li>
-          <li><b>2011</b> · Deney Hayvanları Kullanım Sertifikası, Dokuz Eylül Üniversitesi</li>
-          <li><b>2014</b> · Endoskopik Torasik Sempatektomi kursu; Uniportal VATS canlı cerrahi sempozyumu, A Coruña</li>
+        <div class="cvx-card"><h3 data-i="s61">Kurs ve sertifikalar</h3><ul>
+          <li data-i="s62"><b>2019</b> · MECOR Level 1 (epidemiyolojik, klinik ve operasyonel araştırma yöntemleri)</li>
+          <li data-i="s63"><b>2011</b> · Deney Hayvanları Kullanım Sertifikası, Dokuz Eylül Üniversitesi</li>
+          <li data-i="s64"><b>2014</b> · Endoskopik Torasik Sempatektomi kursu; Uniportal VATS canlı cerrahi sempozyumu, A Coruña</li>
         </ul></div>
-        <div class="cvx-card"><h3>Araştırma ve eğitim</h3><ul>
-          <li>Uluslararası çok merkezli PROTHOR çalışması (ESAIC, 74 merkez, 28 ülke): araştırmacı</li>
-          <li>TÜBİTAK 1812 BİGG Yatırım: kişiye özel pektus karinatum ortezi projesi, danışman</li>
-          <li>Tıpta uzmanlık tezi danışmanlığı (2021–2026)</li>
-          <li>Kitap: “Olgularla Pektus Deformitelerine Yaklaşım” (2025), sayı editörü</li>
+        <div class="cvx-card"><h3 data-i="s65">Araştırma ve eğitim</h3><ul>
+          <li data-i="s66">Uluslararası çok merkezli PROTHOR çalışması (ESAIC, 74 merkez, 28 ülke): araştırmacı</li>
+          <li data-i="s67">TÜBİTAK 1812 BİGG Yatırım: kişiye özel pektus karinatum ortezi projesi, danışman</li>
+          <li data-i="s68">Tıpta uzmanlık tezi danışmanlığı (2021–2026)</li>
+          <li data-i="s69">Kitap: “Olgularla Pektus Deformitelerine Yaklaşım” (2025), sayı editörü</li>
         </ul></div>
       </div>
-      <p class="note">Bu bölüm Op. Dr. Şirzai'nin güncel özgeçmişinden derlenmiştir. Kongre ve toplantı katılımlarının tam listesi özgeçmişte yer almaktadır.</p>
+      <p data-i="s70" class="note">Bu bölüm Op. Dr. Şirzai'nin güncel özgeçmişinden derlenmiştir. Kongre ve toplantı katılımlarının tam listesi özgeçmişte yer almaktadır.</p>
     </div></div>
   </div>
 </section>
 
 <section class="gal" id="galeri">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Galeri</span><h2>Kongre ve toplantılardan</h2><p>Ulusal ve uluslararası bilimsel toplantılardan kareler.</p></div>
+    <div class="sec-head reveal"><span data-i="s71" class="eyebrow">Galeri</span><h2 data-i="s72">Kongre ve toplantılardan</h2><p data-i="s73">Ulusal ve uluslararası bilimsel toplantılardan kareler.</p></div>
     <div class="gal-grid">
-      <figure class="g-l reveal"><img src="img/galeri/stand.jpg" alt="Pektus Derneği farkındalık standı" loading="lazy" width="1200"><figcaption>Pektus Derneği farkındalık standı</figcaption></figure>
-      <figure class="g-l reveal"><img src="img/galeri/cwig-phoenix.jpg" alt="24. CWIG Yıllık Kongresi, Phoenix · vakum tedavisi sonuçları sunumu" loading="lazy" width="1200"><figcaption>24. CWIG Yıllık Kongresi, Phoenix · vakum tedavisi sonuçları sunumu</figcaption></figure>
-      <figure class="g-p reveal"><img src="img/galeri/poster-leuven.jpg" alt="26. CWIG Yıllık Toplantısı, Leuven · poster ve olgu sunumu" loading="lazy" width="900"><figcaption>26. CWIG Yıllık Toplantısı, Leuven · poster ve olgu sunumu</figcaption></figure>
-      <figure class="g-p reveal"><img src="img/galeri/cwig-leuven.jpg" alt="26. CWIG Yıllık Toplantısı, Leuven" loading="lazy" width="900"><figcaption>26. CWIG Yıllık Toplantısı, Leuven</figcaption></figure>
-      <figure class="g-p reveal"><img src="img/galeri/pektus-sempozyum.jpg" alt="Pektus Sempozyumu · Haziran 2026" loading="lazy" width="900"><figcaption>Pektus Sempozyumu · Haziran 2026</figcaption></figure>
+      <figure class="g-l reveal"><img data-ia="alt=a4" src="img/galeri/stand.jpg" alt="Pektus Derneği farkındalık standı" loading="lazy" width="1200"><figcaption data-i="s74">Pektus Derneği farkındalık standı</figcaption></figure>
+      <figure class="g-l reveal"><img data-ia="alt=a5" src="img/galeri/cwig-phoenix.jpg" alt="24. CWIG Yıllık Kongresi, Phoenix · vakum tedavisi sonuçları sunumu" loading="lazy" width="1200"><figcaption data-i="s75">24. CWIG Yıllık Kongresi, Phoenix · vakum tedavisi sonuçları sunumu</figcaption></figure>
+      <figure class="g-p reveal"><img data-ia="alt=a6" src="img/galeri/poster-leuven.jpg" alt="26. CWIG Yıllık Toplantısı, Leuven · poster ve olgu sunumu" loading="lazy" width="900"><figcaption data-i="s76">26. CWIG Yıllık Toplantısı, Leuven · poster ve olgu sunumu</figcaption></figure>
+      <figure class="g-p reveal"><img data-ia="alt=a7" src="img/galeri/cwig-leuven.jpg" alt="26. CWIG Yıllık Toplantısı, Leuven" loading="lazy" width="900"><figcaption data-i="s77">26. CWIG Yıllık Toplantısı, Leuven</figcaption></figure>
+      <figure class="g-p reveal"><img data-ia="alt=a8" src="img/galeri/pektus-sempozyum.jpg" alt="Pektus Sempozyumu · Haziran 2026" loading="lazy" width="900"><figcaption data-i="s78">Pektus Sempozyumu · Haziran 2026</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="pubs acc-sec" id="yayinlar">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Akademik Yayınlar</span><h2>Bilimsel yayınlar</h2><p>PubMed, ORCID ve OpenAlex kayıtlarından derlenen yayın listesi. Başlık, yazar veya dergiye göre arayabilirsiniz.</p></div>
+    <div class="sec-head reveal"><span data-i="s79" class="eyebrow">Akademik Yayınlar</span><h2 data-i="s80">Bilimsel yayınlar</h2><p data-i="s81">PubMed, ORCID ve OpenAlex kayıtlarından derlenen yayın listesi. Başlık, yazar veya dergiye göre arayabilirsiniz.</p></div>
     <div class="acc-body"><div class="acc-in">
-    <div class="tools reveal"><input id="q" type="search" placeholder="Yayın ara…" aria-label="Yayın ara"><select id="yr" aria-label="Yıl"><option value="">Tüm yıllar</option></select><select id="ty" aria-label="Tür"><option value="">Tüm türler</option><option>Makale</option><option>Kitap bölümü</option><option>Bildiri</option></select><span id="cnt" class="count"></span></div>
+    <div class="tools reveal"><input data-ia="placeholder=a9|aria-label=a10" id="q" type="search" placeholder="Yayın ara…" aria-label="Yayın ara"><select data-ia="aria-label=a11" id="yr" aria-label="Yıl"><option data-i="s82" value="">Tüm yıllar</option></select><select data-ia="aria-label=a12" id="ty" aria-label="Tür"><option data-i="s83" value="">Tüm türler</option><option data-i="s84" value="Makale">Makale</option><option data-i="s85" value="Kitap bölümü">Kitap bölümü</option><option data-i="s86" value="Bildiri">Bildiri</option></select><span id="cnt" class="count"></span></div>
     <div id="list"></div>
-    <button class="btn btn-dark" id="more">Daha fazla göster</button>
+    <button data-i="s87" class="btn btn-dark" id="more">Daha fazla göster</button>
     </div></div>
   </div>
 </section>
 
 <section class="contact" id="iletisim">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow" style="color:var(--rose2)">İletişim</span><h2>Ulaşım bilgileri</h2><p>Akademik iş birliği, bilimsel yazışma ve diğer konular için aşağıdaki kanallardan ulaşabilirsiniz.</p></div>
-    <div class="links reveal" style="margin-bottom:18px;grid-template-columns:repeat(3,1fr)"><a class="link-card" href="mailto:yamansavci@gmail.com"><b>E-posta</b><span>yamansavci@gmail.com</span></a><a class="link-card" href="mailto:info@esrayamansavci.com"><b>E-posta (kurumsal)</b><span>info@esrayamansavci.com</span></a><a class="link-card" href="tel:+905363807015"><b>Telefon</b><span>+90 (536) 380 70 15</span></a></div>
+    <div class="sec-head reveal"><span data-i="s88" class="eyebrow" style="color:var(--rose2)">İletişim</span><h2 data-i="s89">Ulaşım bilgileri</h2><p data-i="s90">Akademik iş birliği, bilimsel yazışma ve diğer konular için aşağıdaki kanallardan ulaşabilirsiniz.</p></div>
+    <div class="links reveal" style="margin-bottom:18px;grid-template-columns:repeat(3,1fr)"><a class="link-card" href="mailto:yamansavci@gmail.com"><b data-i="s91">E-posta</b><span data-i="s92">yamansavci@gmail.com</span></a><a class="link-card" href="mailto:info@esrayamansavci.com"><b data-i="s93">E-posta (kurumsal)</b><span data-i="s94">info@esrayamansavci.com</span></a><a class="link-card" href="tel:+905363807015"><b data-i="s95">Telefon</b><span>+90 (536) 380 70 15</span></a></div>
     <div class="msg reveal" id="mesaj">
       <div class="msg-intro">
-        <h3>Mesaj gönderin</h3>
-        <p>Akademik iş birliği, bilimsel yazışma veya genel sorularınız için formu doldurabilirsiniz.</p>
-        <p>Dilerseniz doğrudan <a href="mailto:info@esrayamansavci.com" style="color:var(--rose2)">info@esrayamansavci.com</a> adresine de yazabilirsiniz.</p>
-        <small>Bu form acil durumlar için değildir. Lütfen kimlik bilgisi, tahlil sonucu gibi kişisel sağlık verilerinizi buradan göndermeyin. Mesajınız yalnızca size yanıt vermek için kullanılır.</small>
+        <h3 data-i="s96">Mesaj gönderin</h3>
+        <p data-i="s97">Akademik iş birliği, bilimsel yazışma veya genel sorularınız için formu doldurabilirsiniz.</p>
+        <p data-i="s98">Dilerseniz doğrudan <a href="mailto:info@esrayamansavci.com" style="color:var(--rose2)">info@esrayamansavci.com</a> adresine de yazabilirsiniz.</p>
+        <small data-i="s99">Bu form acil durumlar için değildir. Lütfen kimlik bilgisi, tahlil sonucu gibi kişisel sağlık verilerinizi buradan göndermeyin. Mesajınız yalnızca size yanıt vermek için kullanılır.</small>
       </div>
       <form id="mform" novalidate>
         <div class="row2">
-          <div><label for="m-ad">Ad soyad</label><input id="m-ad" name="name" type="text" autocomplete="name" required maxlength="120"></div>
-          <div><label for="m-mail">E-posta</label><input id="m-mail" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+          <div><label data-i="s100" for="m-ad">Ad soyad</label><input id="m-ad" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+          <div><label data-i="s101" for="m-mail">E-posta</label><input id="m-mail" name="email" type="email" autocomplete="email" required maxlength="160"></div>
         </div>
-        <div><label for="m-konu">Konu</label>
-          <select id="m-konu" name="topic"><option>Akademik iş birliği</option><option>Bilimsel yazışma</option><option>Eğitim ve kurs</option><option>Diğer</option></select></div>
-        <div><label for="m-msg">Mesajınız</label><textarea id="m-msg" name="message" required maxlength="4000"></textarea></div>
+        <div><label data-i="s102" for="m-konu">Konu</label>
+          <select id="m-konu" name="topic"><option data-i="s103" value="Akademik iş birliği">Akademik iş birliği</option><option data-i="s104" value="Bilimsel yazışma">Bilimsel yazışma</option><option data-i="s105" value="Eğitim ve kurs">Eğitim ve kurs</option><option data-i="s106" value="Diğer">Diğer</option></select></div>
+        <div><label data-i="s107" for="m-msg">Mesajınız</label><textarea id="m-msg" name="message" required maxlength="4000"></textarea></div>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Mesajı gönder</button>
+        <button data-i="s108" type="submit">Mesajı gönder</button>
         <p class="st" id="m-st" role="status" aria-live="polite"></p>
       </form>
     </div>
-    <div class="sec-head reveal" style="margin:34px 0 18px"><h3 style="color:#fff;font-size:1.3rem">Akademik profiller</h3></div>
+    <div class="sec-head reveal" style="margin:34px 0 18px"><h3 data-i="s109" style="color:#fff;font-size:1.3rem">Akademik profiller</h3></div>
     <div class="links reveal">
-      <a class="link-card" href="https://orcid.org/0000-0002-2262-4274" target="_blank" rel="noopener"><b>ORCID</b><span>0000-0002-2262-4274</span></a>
-      <a class="link-card" href="https://dergipark.org.tr/en/pub/@esrayamansavci" target="_blank" rel="noopener"><b>DergiPark</b><span>Yazar profili ve makaleler</span></a>
-      <a class="link-card" href="https://pubmed.ncbi.nlm.nih.gov/?term=Yamansavci+Sirzai+E%5BAuthor%5D" target="_blank" rel="noopener"><b>PubMed</b><span>İndekslenen yayınlar</span></a>
+      <a class="link-card" href="https://orcid.org/0000-0002-2262-4274" target="_blank" rel="noopener"><b data-i="s110">ORCID</b><span>0000-0002-2262-4274</span></a>
+      <a class="link-card" href="https://dergipark.org.tr/en/pub/@esrayamansavci" target="_blank" rel="noopener"><b data-i="s111">DergiPark</b><span data-i="s112">Yazar profili ve makaleler</span></a>
+      <a class="link-card" href="https://pubmed.ncbi.nlm.nih.gov/?term=Yamansavci+Sirzai+E%5BAuthor%5D" target="_blank" rel="noopener"><b data-i="s113">PubMed</b><span data-i="s114">İndekslenen yayınlar</span></a>
     </div>
-    <div class="inst reveal">Kurum: Sağlık Bilimleri Üniversitesi, İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi, Göğüs Cerrahisi Kliniği.<br><span style="opacity:.7;font-size:.86rem">Bu sayfa genel bilgilendirme amaçlıdır; tıbbi tavsiye yerine geçmez. Randevu ve klinik bilgi için ilgili kurumla iletişime geçiniz.</span></div>
+    <div data-i="s115" class="inst reveal">Kurum: Sağlık Bilimleri Üniversitesi, İzmir Dr. Suat Seren Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi, Göğüs Cerrahisi Kliniği.<br><span style="opacity:.7;font-size:.86rem">Bu sayfa genel bilgilendirme amaçlıdır; tıbbi tavsiye yerine geçmez. Randevu ve klinik bilgi için ilgili kurumla iletişime geçiniz.</span></div>
   </div>
 </section>
 <dialog id="dlg" aria-labelledby="dlg-t"><button class="dlg-x" type="button" data-close aria-label="Kapat">&times;</button><div class="dlg-in" id="dlg-body"></div></dialog>
-<footer><div class="wrap">© 2026 Op. Dr. Esra Yamansavcı Şirzai<br><span style="opacity:.6;font-size:.8rem">3B göğüs duvarı modeli: BodyParts3D, © DBCLS, CC BY-SA 2.1 JP</span></div></footer>
+<footer><div data-i="s116" class="wrap">© 2026 Op. Dr. Esra Yamansavcı Şirzai<br><span style="opacity:.6;font-size:.8rem">3B göğüs duvarı modeli: BodyParts3D, © DBCLS, CC BY-SA 2.1 JP</span></div></footer>
 
 <script>
+const I18N={cur:'tr',tr:{s:{},a:{}},L:{}};window.I18N=I18N;
+const LANGS=[['tr','Türkçe','TR'],['en','English','EN'],['de','Deutsch','DE'],['ru','Русский','RU'],['ar','العربية','AR']];
+const UI={more_info:'Ayrıntılı bilgi',card_lbl:'ayrıntılı bilgi',faq:'Sık sorulan sorular',contact:'İletişim',disc:'Bu bilgiler genel bilgilendirme amaçlıdır; tanı ve tedavi için hekim muayenesi gereklidir.',close:'Kapat',pubs:'yayın',none:'Sonuç bulunamadı.',view:'YAYINI GÖRÜNTÜLE →',acc_close:'Kapat',career_show:'Kariyeri göster',pubs_show:'Yayınları göster',sending:'Gönderiliyor…',ok:'Mesajınız iletildi. Teşekkür ederiz, en kısa sürede dönüş yapılacaktır.',bad:'Lütfen adınızı, geçerli bir e-posta adresini ve mesajınızı yazın.',fail_a:'Mesaj gönderilemedi. Lütfen ',fail_b:' adresine yazın.',t_Makale:'Makale','t_Kitap bölümü':'Kitap bölümü',t_Bildiri:'Bildiri',
+ title:'Op. Dr. Esra Yamansavcı Şirzai | Göğüs Cerrahisi Uzmanı',desc:'Op. Dr. Esra Yamansavcı Şirzai – göğüs cerrahisi uzmanı. Göğüs duvarı deformiteleri ve tümörleri, minimal invaziv torasik cerrahi, akciğer kanseri. Akademik yayınlar ve özgeçmiş.',ogdesc:'Göğüs duvarı deformiteleri, minimal invaziv torasik cerrahi ve akciğer kanseri. Akademik yayınlar ve özgeçmiş.'};
+function Lg(){return I18N.L[I18N.cur]||null}
+function TX(k){const l=Lg();return (l&&l.u&&l.u[k])||UI[k]}
 const ICONS={
 chest:'<img class="i3d" src="img/chest-3d.png" alt="" width="66" height="66">',
 mi:'<img class="i3d" src="img/mi-3d.png" alt="" width="66" height="66">',
@@ -472,13 +521,16 @@ edu:{id:'egitim',t:'Eğitim ve araştırma',lead:'Göğüs cerrahisinde eğitim 
 S:[['Araştırma ve yayınlar',['Pektus ekskavatum ve karinatumda vakum ve ortez tedavileri, akciğer kanserinde evreleme ve neoadjuvan tedavi sonrası cerrahi, şilotoraks ve plevra hastalıkları üzerine çalışmalar yürütür. Uluslararası çok merkezli PROTHOR çalışmasında araştırmacı olarak yer almıştır.']],['Eğitim',['Tıpta uzmanlık tezi danışmanlığı yapar, ulusal ve uluslararası toplantılarda canlı cerrahi ve davetli konuşmalar yapar. Pektus alanında kitap editörlüğü bulunur.']]],F:[]}
 };
 
-document.getElementById('cards').innerHTML=INTERESTS.map(i=>'<article class="card reveal" role="button" tabindex="0" data-k="'+i[0]+'" aria-label="'+i[1]+' – ayrıntılı bilgi"><div class="ic">'+ICONS[i[0]]+'</div><h3>'+i[1]+'</h3><p>'+i[2]+'</p><span class="more">Ayrıntılı bilgi <i></i></span></article>').join('');
+function renderCards(re){const l=Lg(),tl=l&&l.i;const c=document.getElementById('cards');
+ c.innerHTML=INTERESTS.map((i,n)=>{const t=tl&&tl[n]?tl[n][0]:i[1],d=tl&&tl[n]?tl[n][1]:i[2];return '<article class="card reveal'+(re?' in':'')+'" role="button" tabindex="0" data-k="'+i[0]+'" aria-label="'+t+' – '+TX('card_lbl')+'"><div class="ic">'+ICONS[i[0]]+'</div><h3>'+t+'</h3><p>'+d+'</p><span class="more">'+TX('more_info')+' <i></i></span></article>'}).join('')}
+renderCards(false);
 (()=>{const dlg=document.getElementById('dlg'),body=document.getElementById('dlg-body');let last=null;
  const esc=s=>s;
- function render(k){const d=DET[k];let h='<span class="eyebrow">Ayrıntılı bilgi</span><h2 id="dlg-t">'+d.t+'</h2><p class="lead">'+d.lead+'</p>';
+ let curK=null;
+ function render(k){curK=k;const l=Lg(),d=(l&&l.d&&l.d[k])||DET[k];let h='<span class="eyebrow">'+TX('more_info')+'</span><h2 id="dlg-t">'+d.t+'</h2><p class="lead">'+d.lead+'</p>';
   h+=d.S.map(s=>'<section><h3>'+s[0]+'</h3>'+s[1].map(p=>'<p>'+p+'</p>').join('')+'</section>').join('');
-  if(d.F.length)h+='<section><h3>Sık sorulan sorular</h3>'+d.F.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('')+'</section>';
-  h+='<div class="dlg-foot"><a class="btn btn-primary" href="#iletisim" data-close>İletişim</a><p>Bu bilgiler genel bilgilendirme amaçlıdır; tanı ve tedavi için hekim muayenesi gereklidir.</p></div>';
+  if(d.F.length)h+='<section><h3>'+TX('faq')+'</h3>'+d.F.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('')+'</section>';
+  h+='<div class="dlg-foot"><a class="btn btn-primary" href="#iletisim" data-close>'+TX('contact')+'</a><p>'+TX('disc')+'</p></div>';
   body.innerHTML=h;dlg.scrollTop=0;body.parentElement.scrollTop=0}
  function open(k,el){if(!DET[k])return;last=el||null;render(k);if(!dlg.open)dlg.showModal();document.documentElement.classList.add('lock');history.replaceState(null,'','#'+DET[k].id)}
  function close(){if(dlg.open)dlg.close()}
@@ -487,7 +539,7 @@ document.getElementById('cards').innerHTML=INTERESTS.map(i=>'<article class="car
  document.getElementById('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.k,c)});
  document.getElementById('cards').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();open(e.target.dataset.k,e.target)}});
  function fromHash(){const k=Object.keys(DET).find(x=>'#'+DET[x].id===location.hash);if(k)open(k,null)}
- fromHash();addEventListener('hashchange',fromHash)})();
+ fromHash();addEventListener('hashchange',fromHash);window.__dlgRefresh=()=>{dlg.querySelector('.dlg-x').setAttribute('aria-label',TX('close'));if(dlg.open&&curK)render(curK)}})();
 
 
 /* 3D CHEST WALL (BodyParts3D) */
@@ -557,36 +609,73 @@ fetch('pubs.json').then(r=>r.json()).then(d=>{P=d;
 function render(){
  const q=$('q').value.trim().toLocaleLowerCase('tr-TR'),y=$('yr').value,t=$('ty').value;
  const f=P.filter(p=>(!y||String(p.y)===y)&&(!t||p.ty===t)&&(!q||[p.t,p.a,p.j,p.y].join(' ').toLocaleLowerCase('tr-TR').includes(q)));
- $('cnt').textContent=f.length+' yayın';
+ $('cnt').textContent=f.length+' '+TX('pubs');
  let h='',last=null;
  f.slice(0,shown).forEach(p=>{if(p.y!==last){last=p.y;h+='<div class="py">'+p.y+'</div>'}
-  h+='<div class="pub"><span class="ty">'+esc(p.ty)+'</span><h3>'+esc(p.t)+'</h3><p>'+hl(p.a)+(p.j?' · <i>'+esc(p.j)+'</i>':'')+'</p>'+(p.l?'<a href="'+esc(p.l)+'" target="_blank" rel="noopener">YAYINI GÖRÜNTÜLE →</a>':'')+'</div>'});
- $('list').innerHTML=h||'<p>Sonuç bulunamadı.</p>';
+  h+='<div class="pub"><span class="ty">'+esc(TX('t_'+p.ty))+'</span><h3>'+esc(p.t)+'</h3><p>'+hl(p.a)+(p.j?' · <i>'+esc(p.j)+'</i>':'')+'</p>'+(p.l?'<a href="'+esc(p.l)+'" target="_blank" rel="noopener">'+TX('view')+'</a>':'')+'</div>'});
+ $('list').innerHTML=h||'<p>'+TX('none')+'</p>';
  $('more').style.display=f.length>shown?'inline-flex':'none';
 }
 ['q','yr','ty'].forEach(i=>$(i).addEventListener('input',()=>{shown=25;render()}));
 $('more').onclick=()=>{shown+=40;render()};
 
 /* accordions */
-function acc(id,lbl){const s=document.getElementById(id),head=s.querySelector('.sec-head');
- const b=document.createElement('button');b.className='acc-btn';b.type='button';b.innerHTML='<span>'+lbl+' göster</span> <i></i>';head.appendChild(b);
- function set(o){s.classList.toggle('collapsed',!o);b.firstChild.textContent=o?'Kapat':lbl+' göster';b.setAttribute('aria-expanded',o);if(o)setTimeout(onS,600)}
+const ACCS=[];
+function acc(id,key){const s=document.getElementById(id),head=s.querySelector('.sec-head');
+ const b=document.createElement('button');b.className='acc-btn';b.type='button';b.innerHTML='<span></span> <i></i>';head.appendChild(b);
+ function upd(){b.firstChild.textContent=s.classList.contains('collapsed')?TX(key):TX('acc_close')}
+ function set(o){s.classList.toggle('collapsed',!o);upd();b.setAttribute('aria-expanded',o);if(o)setTimeout(onS,600)}
+ ACCS.push(upd);
  b.onclick=()=>set(s.classList.contains('collapsed'));set(false);
  document.addEventListener('click',e=>{const a=e.target.closest('a[href="#'+id+'"]');if(a&&s.classList.contains('collapsed'))set(true)});
  if(location.hash==='#'+id)set(true)}
-acc('kariyer','Kariyeri');acc('yayinlar','Yayınları');
+acc('kariyer','career_show');acc('yayinlar','pubs_show');
+
+/* ---------- language ---------- */
+(()=>{
+ document.querySelectorAll('[data-i]').forEach(e=>I18N.tr.s[e.dataset.i]=e.innerHTML);
+ const AT=[];document.querySelectorAll('[data-ia]').forEach(e=>e.dataset.ia.split('|').forEach(p=>{const [at,id]=p.split('=');I18N.tr.a[id]=e.getAttribute(at);AT.push([e,at,id])}));
+ const lw=document.querySelector('.lang'),lb=document.getElementById('langbtn'),lm=document.getElementById('langmenu'),lc=document.getElementById('langcode');
+ lm.innerHTML=LANGS.map(l=>'<li role="presentation"><button type="button" role="option" data-l="'+l[0]+'" lang="'+l[0]+'"><span>'+l[1]+'</span><small>'+l[2]+'</small></button></li>').join('');
+ const close=()=>{lw.classList.remove('open');lb.setAttribute('aria-expanded','false')};
+ lb.addEventListener('click',e=>{e.stopPropagation();const o=lw.classList.toggle('open');lb.setAttribute('aria-expanded',o)});
+ document.addEventListener('click',e=>{if(!lw.contains(e.target))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ lm.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b){setLang(b.dataset.l,true);close();nv.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+ const loaded={};
+ function load(c){return loaded[c]||(loaded[c]=new Promise((ok,no)=>{if(I18N.L[c])return ok();const s=document.createElement('script');s.src='lang/'+c+'.js?v=1';s.onload=ok;s.onerror=()=>{delete loaded[c];no()};document.head.appendChild(s)}))}
+ async function setLang(c,save){
+  if(!LANGS.some(l=>l[0]===c))c='tr';
+  if(c!=='tr'){try{await load(c)}catch(e){c='tr'}}
+  I18N.cur=c;const L=Lg();
+  if(save){try{localStorage.setItem('lang',c)}catch(e){}}
+  const de=document.documentElement;de.lang=c;de.dir=(L&&L.dir)||'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>{const id=e.dataset.i,t=c==='tr'?I18N.tr.s[id]:(L.s&&L.s[id]);e.innerHTML=t!==undefined?t:I18N.tr.s[id]});
+  AT.forEach(([e,at,id])=>{const t=c==='tr'?I18N.tr.a[id]:(L.a&&L.a[id]);e.setAttribute(at,t!==undefined?t:I18N.tr.a[id])});
+  lc.textContent=LANGS.find(l=>l[0]===c)[2];
+  lm.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===c));
+  document.title=TX('title');
+  [['meta[name=description]','desc'],['meta[property="og:title"]','title'],['meta[property="og:description"]','ogdesc']].forEach(([q,k])=>{const m=document.querySelector(q);if(m)m.setAttribute('content',TX(k))});
+  renderCards(true);render();ACCS.forEach(f=>f());window.__dlgRefresh&&window.__dlgRefresh();
+  setTimeout(onS,50)}
+ window.setLang=setLang;
+ let c='tr';
+ try{const q=new URLSearchParams(location.search).get('lang');if(q&&LANGS.some(l=>l[0]===q))c=q;else{const sv=localStorage.getItem('lang');if(sv&&LANGS.some(l=>l[0]===sv))c=sv;else{const n=(navigator.language||'tr').slice(0,2).toLowerCase();if(LANGS.some(l=>l[0]===n))c=n}}}catch(e){}
+ lm.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l==='tr'));
+ if(c!=='tr')setLang(c,false);
+})();
 </script>
 <script>
 (function(){var f=document.getElementById('mform');if(!f)return;var st=document.getElementById('m-st'),btn=f.querySelector('button');
 f.addEventListener('submit',function(e){e.preventDefault();st.className='st';
 var d=new FormData(f);if(d.get('_honey'))return;
 var n=(d.get('name')||'').trim(),m=(d.get('email')||'').trim(),t=(d.get('message')||'').trim();
-if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||t.length<5){st.className='st err';st.textContent='Lütfen adınızı, geçerli bir e-posta adresini ve mesajınızı yazın.';return}
-btn.disabled=true;st.textContent='Gönderiliyor…';
+if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||t.length<5){st.className='st err';st.textContent=TX('bad');return}
+btn.disabled=true;st.textContent=TX('sending');
 var o={name:n,email:m,topic:d.get('topic'),message:t,_subject:'Web sitesinden yeni mesaj: '+d.get('topic'),_template:'table',_captcha:'false'};
 fetch('https://formsubmit.co/ajax/yamansavci@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)})
-.then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();st.className='st ok';st.textContent='Mesajınız iletildi. Teşekkür ederiz, en kısa sürede dönüş yapılacaktır.'}else throw 0})
-.catch(function(){st.className='st err';st.innerHTML='Mesaj gönderilemedi. Lütfen <a href="mailto:info@esrayamansavci.com" style="color:#fff;text-decoration:underline">info@esrayamansavci.com</a> adresine yazın.'})
+.then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();st.className='st ok';st.textContent=TX('ok')}else throw 0})
+.catch(function(){st.className='st err';st.innerHTML=TX('fail_a')+'<a href="mailto:info@esrayamansavci.com" style="color:#fff;text-decoration:underline">info@esrayamansavci.com</a>'+TX('fail_b')})
 .finally(function(){btn.disabled=false})})})();
 </script>
 </body>
