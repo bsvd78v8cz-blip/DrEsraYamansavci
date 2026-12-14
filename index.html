@@ -263,15 +263,19 @@ html[dir=rtl] .lang-menu{right:auto;left:0}
 html[dir=rtl] .tl-item time{direction:ltr;unicode-bidi:isolate;display:inline-block}
 html[dir=rtl] .card .more i{transform:rotate(-135deg)}
 @media (max-width:1000px){
- .lang-btn{display:none}
- .lang-menu{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;background:none;border:0;box-shadow:none;padding:0;min-width:0;margin-top:6px}
- .lang-menu li{list-style:none}
- .lang-menu button{width:auto;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 16px;min-height:44px}
- .lang-menu button small{display:none}
- .lang-menu button:hover{background:rgba(255,255,255,.12)}
- .lang-menu button[aria-selected=true]{background:var(--rose);border-color:var(--rose);color:#fff}
- html[dir=rtl] .lang-menu{left:auto}
+ .lang-li{display:none}
+ .nav>.lang{margin-inline-start:auto;z-index:3}
+ .nav>.lang .lang-btn{padding:0;width:44px;height:44px;min-height:44px;justify-content:center}
+ .nav>.lang .lang-btn #langcode{display:none}
+ .nav>.lang .lang-btn svg{width:22px;height:22px}
+ .nav .burger{margin-inline-start:2px;flex:none}
+ .nav{gap:8px}
+ .brand{flex:1 1 auto;min-width:0}
+ .brand span{overflow:hidden;text-overflow:ellipsis}
+ .nav>.lang{flex:none}
 }
+@media (max-width:480px){.brand{font-size:.92rem;gap:8px}}
+@media (max-width:420px){.brand i{display:none}}
 
 @media (max-width:760px){.or{display:none}}
 /* REVEAL */
@@ -306,7 +310,7 @@ html[dir=rtl] .card .more i{transform:rotate(-135deg)}
         <li><a data-i="s3" href="#kariyer">Eğitim &amp; Kariyer</a></li>
         <li><a data-i="s4" href="#yayinlar">Yayınlar</a></li>
         <li><a data-i="s5" class="cta" href="#iletisim">İletişim</a></li>
-        <li class="lang"><button type="button" class="lang-btn" id="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Dil / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="langcode">TR</span></button><ul class="lang-menu" id="langmenu" role="listbox" aria-label="Dil / Language"></ul></li>
+        <li class="lang-li"><div class="lang"><button type="button" class="lang-btn" id="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Dil / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="langcode">TR</span></button><ul class="lang-menu" id="langmenu" role="listbox" aria-label="Dil / Language"></ul></div></li>
       </ul>
     </nav>
   </div>
@@ -646,6 +650,7 @@ acc('kariyer','career_show');acc('yayinlar','pubs_show');
  lb.addEventListener('click',e=>{e.stopPropagation();const o=lw.classList.toggle('open');lb.setAttribute('aria-expanded',o)});
  document.addEventListener('click',e=>{if(!lw.contains(e.target))close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ (()=>{const slot=document.querySelector('.lang-li'),bar=document.querySelector('.nav'),mq=matchMedia('(max-width:1000px)');const place=()=>{if(mq.matches)bar.insertBefore(lw,bg);else slot.appendChild(lw)};place();mq.addEventListener('change',place)})();
  lm.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b){setLang(b.dataset.l,true);close();nv.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
  const loaded={};
  function load(c){return loaded[c]||(loaded[c]=new Promise((ok,no)=>{if(I18N.L[c])return ok();const s=document.createElement('script');s.src='lang/'+c+'.js?v=1';s.onload=ok;s.onerror=()=>{delete loaded[c];no()};document.head.appendChild(s)}))}
